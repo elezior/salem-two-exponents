@@ -1,0 +1,403 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amssymb,amsmath,amsthm}
+\usepackage[a4paper,margin=27mm]{geometry}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=black]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\HH}{\mathcal{H}}
+\newcommand{\PP}{\mathcal{P}}
+\newcommand{\SW}{\mathcal{S}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\lam}{\lambda_L}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\Op}{\mathrm{O}^+(\Lambda)}
+\newcommand{\thisrepo}{https://github.com/elezior/salem-two-exponents}
+\newcommand{\thisdoi}{doi:10.5281/zenodo.25382987}
+
+\title[The exponents one and two of a Pisot polynomial]{Salem's construction: the exponents one and two\\
+of a Pisot polynomial}
+\author{Timothy Alec Salem}
+\address{Independent researcher}
+\date{18 December 2026}
+\subjclass[2020]{11R06, 11H56, 20F55}
+\keywords{Salem numbers, Pisot numbers, Salem's construction, Lehmer's problem, Lorentzian lattices}
+\dedicatory{To the memory of my great-grandfather Rapha\"el Salem (1898--1963)}
+
+\begin{document}
+
+\begin{abstract}
+Let $P$ be the minimal polynomial of a Pisot number, $\eps=\operatorname{sgn}P(0)$, and let $\tau_m>1$ be the
+root of $z^mP+\eps P^*$ when there is one. In earlier notes every pair $(P,m)$ received a function
+$\frac12+\sum_{n\ge1}f_n(P,m)x^n$ with integer coefficients, and the pair $(P,2)$ an even Lorentzian lattice
+with an isometry $U$, a root $v_0$ and a second isometry $V=s_0U$, where $s_0$ is the reflection in $v_0$. We
+prove two identities: $\ip{v_0}{V^nv_0}=1+f_n(P,1)$ for all $n\ge1$, and $\ip{v_0}{Uv_0}=|P(0)|-1$. They have
+three consequences. (1)~If $(P,1)$ also produces a number $\tau_1$, which happens exactly when the mass of the
+pair $(P,2)$ at the point $1$ is less than $\frac12$, then $\ip{v_0}{V^nv_0}\le1$, and equality for some $n$
+implies that $\tau_1^n$ is produced with an exponent at least $2$. (2)~Suppose that Salem's construction with
+an exponent at least $2$ produces a Salem number smaller than Lehmer's number. Then there is a smallest one,
+$\tau^*$; it is produced with the exponent $2$ and with no larger one; and for every pair $(P,2)$ which
+produces it, either the
+mass at $1$ is at least $\frac12$, or $(P,1)$ produces a Salem number $\tau_1<\tau^*$ with $|P(0)|\le3$, which
+is produced by no pair with an exponent at least $2$. So the open question on the exponent $2$ splits into the
+pairs of mass at least $\frac12$, for which $V$ is not hyperbolic, and a question on the exponent $1$. (3)~Pairs
+of mass less than $\frac12$ with all $\ip{v_0}{V^nv_0}\le0$ $(n\ge1)$ exist, and are not rare: $4936$ of the
+$5491$ pairs of mass less than $\frac12$ given by $7245$ Pisot polynomials of degree at most $12$ and small
+height; none occurs among the $576$ pairs with $1.015\le\tau_2\le1.3$. We add four remarks on the core of a
+pair.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+A \emph{Pisot number} is a real algebraic integer $\theta>1$ whose other conjugates lie in the open unit disc;
+a \emph{Salem number} is a real algebraic integer $\tau>1$ whose other conjugates lie in the closed unit disc,
+at least one of them on the unit circle $\T$. Lehmer's number $\lam=1.17628\ldots$ is the smallest Salem number
+known \cite{Lehmer}. A \emph{Pisot polynomial} is the minimal polynomial $P$ of a Pisot number $\theta$, of
+degree $k$, with $P^*(z)=z^kP(1/z)\ne P$. Put $\eps=\operatorname{sgn}P(0)$ and, for $m\ge1$,
+\[
+S_m(z)=z^mP(z)+\eps P^*(z).
+\]
+This polynomial has at most one root outside the closed unit disc. If it has one, it is a real number
+$\tau_m\in(1,\theta)$, a Salem number or a reciprocal quadratic unit, and we say that the pair $(P,m)$
+\emph{produces} $\tau_m$; otherwise the pair is \emph{flat} \cite{Salem45,SalemLevel}. The \emph{level} of
+$(P,m)$ is $1$ if $m\ge2$ and $1+|P(0)|$ if $m=1$, and $\SW_w$ is the set of the Salem numbers produced by a
+pair of level at most $w$. So $\SW_1$ is the set of the Salem numbers produced with an exponent at least $2$.
+
+\subsection*{What is known}
+For every $w$ the set $\SW_w$ is bounded away from $1$ and has finitely many elements in each compact interval
+of $(1,\infty)$ without Pisot numbers \cite[Theorem~3]{SalemLevel}; the bound is not effective. An exponent
+$m\ge3$ never produces a Salem number below $\lam$, and the exponent $2$ produces none in $[203/200,\lam)$
+\cite{SalemExp3}. Whether a pair $(P,2)$ can produce a Salem number below $203/200=1.015$ is open; partial
+results are in \cite{SalemLattices,SalemUnsigned,SalemTwist}. The present note does not answer this question.
+It relates the exponent $2$ to the exponent $1$ of the same polynomial.
+
+\subsection*{The objects}
+For a pair $(P,m)$ put
+\[
+F_{P,m}(x)=\frac12-\frac{x^mP(x)}{S_m(x)}=\frac12+\sum_{n\ge1}f_n(P,m)\,x^n .
+\]
+The $f_n(P,m)$ are integers, because $S_m(0)=\eps$; the level is $1-f_1(P,m)$. If $(P,m)$ produces $\tau_m$,
+then $F_{P,m}$ belongs to the class $\PP$ of \cite[Section~2]{SalemLevel}, and every element of $\PP$ is
+$F_{P,m}$ for exactly one pair \cite[Lemma~13]{SalemLevel}.
+
+Let $(P,2)$ produce $\tau_2$. By \cite[Theorem~7, Proposition~9, Lemma~12]{SalemLattices} there are an even
+lattice $\Lambda$ of signature $(r-1,1)$, an isometry $U$ of $\Lambda$ with spectral radius $\tau_2$ and a
+vector $v_0$ of norm $2$ with $\Lambda=\Z[U,U^{-1}]v_0$, such that, with $s_0(v)=v-\ip v{v_0}v_0$ and $V=s_0U$,
+\begin{equation}\label{eq:HK}
+1+\sum_{n\ge1}\varphi(n)x^n=\frac{(1-x)S_1(x)}{S_2(x)},\qquad
+1+\sum_{n\ge1}\psi(n)x^n=\frac{S_2(x)}{(1-x)S_1(x)},
+\end{equation}
+where $\varphi(n)=\ip{v_0}{U^nv_0}$ and $\psi(n)=\ip{v_0}{V^nv_0}$. The characteristic polynomial of $V$ is
+$S_1$ if $\eps=-1$ and $(z-1)S_1$ if $\eps=+1$. The \emph{mass at $1$} of the pair is the number $c\ge0$ of
+\cite[Lemma~2]{SalemLattices}: $c=0$ if $\eps=+1$, and $c=1/(2(2-m_c))$ if $\eps=-1$, where
+$m_c=k-2P'(1)/P(1)$; the vector $f=(U-1)^{-1}v_0$ is fixed by $V$ and $\ip ff=1-2c$. As in
+\cite{SalemUnsigned,SalemTwist} we say that the pair has \emph{no positive coefficient} if $\psi(n)\le0$ for
+all $n\ge1$ with $V^nv_0\ne v_0$. When the mass is less than $\frac12$ this concerns all $n\ge1$: the second
+series of \eqref{eq:HK} then has a pole in the open unit disc (Corollary~\ref{cor:C}), so $\psi$ is not
+bounded.
+
+\subsection*{Results}
+
+\begin{proposition}\label{prop:id}
+Let $(P,2)$ produce $\tau_2$. Then
+\begin{itemize}
+\item[(a)] $\psi(n)=1+f_n(P,1)$ for all $n\ge1$;
+\item[(b)] $\varphi(1)=|P(0)|-1$.
+\end{itemize}
+\end{proposition}
+
+\begin{corollary}\label{cor:C}
+Let $(P,2)$ produce $\tau_2$ and let $c$ be its mass at $1$.
+\begin{itemize}
+\item[(a)] $c<\frac12$ if and only if $(P,1)$ produces a number $\tau_1$. Then $\tau_1<\tau_2$, and $V$ is
+hyperbolic with spectral radius $\tau_1$.
+\item[(b)] If $c<\frac12$, then $\psi(n)\le1$ for all $n\ge1$; and if $\psi(n)=1$ and $\tau_1$ is a Salem
+number, then $\tau_1^n\in\SW_1$.
+\item[(c)] If $\tau_2<(3+\sqrt5)/2$, then $|P(0)|\le3$: the level of $(P,1)$ is $2$, $3$ or $4$.
+\end{itemize}
+\end{corollary}
+
+\begin{theorem}[level raising]\label{thm:raise}
+Suppose that $\SW_1$ contains a number smaller than $\lam$. Then $\SW_1$ has a smallest element $\tau^*$; it
+satisfies $\tau^*<203/200$, and the pairs of level $1$ which produce it have the exponent $2$. Let $(P,2)$ be
+one of them and $c$ its mass at $1$. Then either $c\ge\frac12$, or the following holds: $(P,1)$ produces a Salem number
+$\tau_1<\tau^*$; this number belongs to $\SW_4$ and not to $\SW_1$; and $\psi(n)\le0$ for every $n\ge1$ with
+$\tau_1^n<\tau^*$.
+\end{theorem}
+
+So the statement ``$\SW_1$ contains no number below $\lam$'' would follow from two statements:
+\begin{itemize}
+\item[(I)] no pair $(P,2)$ of mass at least $\frac12$ produces a Salem number below $\lam$;
+\item[(II)] no Salem number of $\SW_4\setminus\SW_1$ is smaller than all the elements of $\SW_1$.
+\end{itemize}
+In (I) the isometry $V$ has finite order ($c>\frac12$) or fixes a point at infinity ($c=\frac12$), and the
+methods of \cite{SalemUnsigned,SalemTwist} apply; what they leave open is described at the end of the
+introduction of \cite{SalemTwist}. Statement (II) concerns the exponent $1$ with $|P(0)|\le3$; I have no
+method for it. Neither (I) nor (II) is proved here. Of the $576$ pairs with $203/200\le\tau_2\le13/10$
+\cite{SalemExp3}, $566$ have mass at least $\frac12$.
+
+\subsection*{Pairs without positive coefficient}
+In \cite{SalemUnsigned} the pairs of mass at least $\frac12$ without positive coefficient were shown to
+produce numbers at least $\lam$. For mass less than $\frac12$ the ten pairs of the list of \cite{SalemExp3}
+all have a positive coefficient, and by Corollary~\ref{cor:C}(b) each of them gives a power of $\tau_1$ in
+$\SW_1$. This is not general: Section~\ref{sec:data} gives $4936$ pairs of mass less than $\frac12$ without
+positive coefficient, the simplest being $P=z^2-5z+3$.
+
+\subsection*{The core} Section~\ref{sec:core} contains four remarks which complete \cite{SalemTwist}: the core
+of a pair has a strictly smaller spectral radius; the axis of a hyperbolic core crosses no mirror; an isometry
+which differs from the core by an odd number of reflections preserves no chamber; and the twist theorem holds
+for every part of the mirrors which is stable under the core and carries the negative square.
+
+\section{Proofs}\label{sec:proofs}
+
+\begin{proof}[Proof of Proposition \ref{prop:id}]
+(a) We have $S_2=x\,S_1+\eps P^*\,(1-x)$. Hence
+\[
+\frac{S_2}{(1-x)S_1}=\frac{x}{1-x}+\frac{\eps P^*}{S_1}.
+\]
+On the other hand $S_1-xP=\eps P^*$, so $F_{P,1}=\frac12-xP/S_1=-\frac12+\eps P^*/S_1$. With \eqref{eq:HK},
+\[
+1+\sum_{n\ge1}\psi(n)x^n=\frac{x}{1-x}+\frac12+F_{P,1}(x)=1+\sum_{n\ge1}\bigl(1+f_n(P,1)\bigr)x^n .
+\]
+(b) Let $p$ be the coefficient of $x$ in $P^*$. Then $S_1=\eps+(P(0)+\eps p)x+\dots$ and
+$S_2=\eps+\eps p\,x+\dots$, so $S_1/S_2=1+\eps P(0)\,x+\dots=1+|P(0)|\,x+\dots$, and the coefficient of $x$ in
+$(1-x)S_1/S_2$ is $|P(0)|-1$.
+\end{proof}
+
+\begin{remark}
+The same computation gives $\ip{v_0}{V^nv_0}=1+f_n(P,m-1)$ for the lattice of a pair $(P,m)$, $m\ge2$. For
+$m\ge3$ one has $f_n(P,m-1)=0$ for $n<m-1$, so the first coefficients of $V$ are equal to $1$.
+\end{remark}
+
+\begin{proof}[Proof of Corollary \ref{cor:C}]
+(a) If $\eps=+1$ then $c=0$, and $S_1(1)=2P(1)<0$, so $S_1$ has a root larger than $1$. Let $\eps=-1$. By
+\cite[Lemma~2]{SalemLattices}, a pair $(P,m)$ which produces a number has $m>m_c$, and a flat pair has
+$m\le m_c$; so $(P,m)$ produces a number if and only if $m>m_c$. As $c=1/(2(2-m_c))$, the inequality
+$c<\frac12$ means $m_c<1$. Now let $(P,1)$ produce $\tau_1$. From $S_1(\tau_1)=0$ we get
+$\eps P^*(\tau_1)=-\tau_1P(\tau_1)$ and
+$S_2(\tau_1)=\tau_1S_1(\tau_1)+\eps P^*(\tau_1)(1-\tau_1)=\tau_1(\tau_1-1)P(\tau_1)<0$, because $P<0$ on
+$[1,\theta)$. So the monic polynomial $S_2$ has a root larger than $\tau_1$, which is $\tau_2$. The spectral
+radius of $V$ is the largest modulus of a root of $S_1$, that is $\tau_1$.
+
+(b) The pair $(P,1)$ produces $\tau_1$. By \cite[Theorem~4]{SalemLattices}, $f_n(P,1)\le0$ for all $n\ge1$, and
+$\tau_1^n$ is produced by a pair of level $1-f_n(P,1)$. With Proposition~\ref{prop:id}(a): $\psi(n)\le1$, and
+if $\psi(n)=1$ this level is $1$.
+
+(c) By \cite[Lemma~3]{SalemLattices},
+$\varphi(1)=\sum_\zeta2w_\zeta\operatorname{Re}\zeta+A(\tau_2+\tau_2^{-1})$, where $\zeta$ runs over the roots
+of $S_2$ on $\T$ other than $1$, $w_\zeta>0$, $A>0$ and $A+\sum_\zeta w_\zeta=1$. So
+$\varphi(1)\le2(1-A)+A(\tau_2+\tau_2^{-1})<3$ if $\tau_2+\tau_2^{-1}<3$. As $\varphi(1)$ is an integer,
+$\varphi(1)\le2$, and $|P(0)|\le3$ by Proposition~\ref{prop:id}(b).
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{thm:raise}]
+Let $\tau'\in\SW_1$ with $\tau'<\lam$. By \cite[Theorem~3]{SalemLevel} there is $c_1>0$ with
+$\SW_1\subset(1+c_1,\infty)$, and $\SW_1\cap[1+c_1,\tau']$ is finite, since there is no Pisot number below
+$1.32$. So $\SW_1$ has a smallest element $\tau^*\le\tau'$. By \cite{SalemExp3} a pair $(P,m)$ with $m\ge3$
+produces no Salem number below $\lam$, and a pair $(P,2)$ none in $[203/200,\lam)$. So $\tau^*<203/200$, and the
+pairs of level $1$ which produce it have $m=2$.
+
+Let $(P,2)$ produce $\tau^*$, with $c<\frac12$. By Corollary~\ref{cor:C}(a), $(P,1)$ produces $\tau_1<\tau^*$.
+A reciprocal quadratic unit larger than $1$ is at least $(3+\sqrt5)/2$; so $\tau_1$ is a Salem number. The
+level of $(P,1)$ is $1+|P(0)|\le4$ by Corollary~\ref{cor:C}(c), so $\tau_1\in\SW_4$; and $\tau_1\notin\SW_1$
+because $\tau_1<\tau^*$. Finally, if $\psi(n)=1$ for some $n\ge1$, then $\tau_1^n\in\SW_1$ by
+Corollary~\ref{cor:C}(b), hence $\tau_1^n\ge\tau^*$; and $\psi(n)\le1$ always.
+\end{proof}
+
+\section{Pairs of mass less than $\frac12$ without positive coefficient}\label{sec:data}
+
+\begin{example}\label{ex:deg2}
+Let $P=z^2-5z+3$, with roots $(5\pm\sqrt{13})/2$; $\eps=+1$ and $c=0$. Then
+$S_1=(z+1)(z^2-3z+1)$ and $S_2=(z^2-z+1)(z^2-4z+1)$, so $\tau_1=(3+\sqrt5)/2$ and $\tau_2=2+\sqrt3$ (two
+quadratic units). From \eqref{eq:HK}, by partial fractions,
+\[
+\psi(n)=1+\tfrac95(-1)^n-\tfrac25\bigl(\tau_1^n+\tau_1^{-n}\bigr):\qquad
+\psi=-2,\ 0,\ -8,\ -16,\ -50,\ -126,\ \dots
+\]
+As $\tau_1^n+\tau_1^{-n}\ge7$ for $n\ge2$, all the $\psi(n)$, $n\ge1$, are $\le0$.
+\end{example}
+
+\subsection*{A family of Pisot polynomials} We took all the monic integer polynomials of degree $k$ whose
+other coefficients are at most $h_k$ in absolute value, with $h_k=40,9,5,4,3,2,2,1,1,1,1$ for
+$k=2,\dots,12$, and kept those for which a floating point computation of the roots shows exactly one root of
+modulus larger than $1$, real and positive, and no root within $10^{-7}$ of the unit circle; the reciprocal
+ones and those with $P(0)=0$ were removed. A polynomial of this kind is irreducible, because a monic integer
+polynomial with all its roots in the open unit disc has constant term $0$. This gives $7245$ Pisot
+polynomials. For each of them the mass of the pair $(P,2)$ was computed exactly, and for mass less than
+$\frac12$ the integers $\psi(n)$ were computed from \eqref{eq:HK} until $\psi(n)>0$ or $\psi(n)<-10^{14}$.
+
+\begin{center}
+\begin{tabular}{c|c|c|ccc|c|cc|c}
+ & & & \multicolumn{3}{c|}{mass of $(P,2)$} & & \multicolumn{2}{c|}{mass $<\frac12$:} & smallest $\tau_2$\\
+$k$ & $h_k$ & Pisot & $>\frac12$ & $=\frac12$ & $<\frac12$ & flat & some $\psi(n)>0$ & none & (none)\\\hline
+$2$ & $40$ & $1523$ & $114$ & $37$ & $1369$ & $3$ & $1$ & $1368$ & $3.73205$\\
+$3$ & $9$ & $867$ & $192$ & $108$ & $556$ & $11$ & $14$ & $542$ & $2.61803$\\
+$4$ & $5$ & $745$ & $116$ & $29$ & $589$ & $11$ & $47$ & $542$ & $2.08102$\\
+$5$ & $4$ & $1545$ & $265$ & $178$ & $1077$ & $25$ & $80$ & $997$ & $2.04249$\\
+$6$ & $3$ & $1237$ & $184$ & $23$ & $1000$ & $30$ & $134$ & $866$ & $1.68491$\\
+$7$ & $2$ & $414$ & $105$ & $41$ & $227$ & $41$ & $65$ & $162$ & $1.66105$\\
+$8$ & $2$ & $796$ & $139$ & $15$ & $608$ & $34$ & $149$ & $459$ & $1.52306$\\
+$9$ & $1$ & $23$ & $4$ & $3$ & $7$ & $9$ & $7$ & $0$ & \\
+$10$ & $1$ & $23$ & $1$ & $0$ & $15$ & $7$ & $15$ & $0$ & \\
+$11$ & $1$ & $37$ & $3$ & $2$ & $16$ & $16$ & $16$ & $0$ & \\
+$12$ & $1$ & $35$ & $0$ & $0$ & $27$ & $8$ & $27$ & $0$ & \\\hline
+ & & $7245$ & $1123$ & $436$ & $5491$ & $195$ & $555$ & $4936$ &
+\end{tabular}
+\end{center}
+
+\noindent In the $4936$ cases of the column ``none'' the pair has no positive coefficient. Indeed, let
+$v_0=v'+v''$ with $v'$ in the plane of the two isotropic eigenvectors of $V$ and $v''$ orthogonal to it; then
+$\psi(n)=-a(\tau_1^n+\tau_1^{-n})+\ip{v''}{V^nv''}$ with $-2a=\ip{v'}{v'}$, and
+$|\ip{v''}{V^nv''}|\le\ip{v''}{v''}=2+2a$ because the form is positive definite on the orthogonal of that
+plane. If $\psi(n_0)<-10^{14}$ this gives $a>0$ and $\psi(n)\le\psi(n_0)+4+4a$ for $n\ge n_0$; in the
+computation $a\le37$. The smallest $\tau_2$ found without positive coefficient is $1.52306$, for
+$P=z^8-z^7-z^6-2z^5-z^4+z^2+z+1$, with $\tau_1=1.36000$ and $\psi=0,0,0,0,0,0,-2,-2,-4,-4,\dots$. In these
+$4936$ cases $\log\tau_2\ge0.92\,(\log\tau_1)^{2/3}$. The identities of Proposition~\ref{prop:id} were checked
+again on the $7050$ pairs which are not flat.
+
+\subsection*{The known pairs} Among the $576$ pairs with $203/200\le\tau_2\le13/10$, $440$ have $c>\frac12$,
+$126$ have $c=\frac12$ and $10$ have $c<\frac12$; $|P(0)|=1$ for $538$ of them and $|P(0)|=2$ for $38$. The ten
+pairs with $c<\frac12$ have $|P(0)|=1$, and $\tau_1$ is Lehmer's number for six of them. Each has a coefficient
+$\psi(n)=1$, the first one at $n=2$ (seven pairs), $n=3$ (two) or $n=4$ (one); for instance $\psi(2)=1$ with
+$\tau_1=\lam$ shows again that $\lam^2=1.38363\ldots$ belongs to $\SW_1$. So none of the $576$ pairs has mass
+less than $\frac12$ and no positive coefficient.
+
+\section{Four remarks on the core of a pair}\label{sec:core}
+
+We use the notation of \cite{SalemTwist}. Let $\Lambda$ be an even lattice of signature $(r-1,1)$, $\HH$ its
+hyperbolic space, $W$ the group generated by the reflections in the roots, $C$ a chamber, and
+$\Op=W\rtimes\operatorname{Stab}(C)$. For a hyperbolic $g\in\Op$, with isotropic eigenvectors $u_\pm$ and
+$\ell(g)=\log\lambda(g)$, the \emph{core of $g$ for $C$} is the element $\sigma$ of $\operatorname{Stab}(C)$ in
+the coset $Wg$. By \cite[Lemma~6]{SalemTwist}, $\ell(\sigma)\le\ell(h)$ for every $h\in W\sigma$.
+
+\begin{proposition}\label{prop:strict}
+If the axis of $g$ meets a mirror $H_r$ and is not contained in it, then $\lambda(\sigma)<\lambda(g)$. This is
+the case for the lattice $(\Lambda,U,v_0)$ of a pair $(P,m)$, $m\ge2$, with $r=v_0$: the core of $U$ has a
+spectral radius smaller than $\tau_m$.
+\end{proposition}
+\begin{proof}
+Let $p$ be the point where the axis meets $H_r$ and $a$ a point of the axis such that $p$ lies strictly
+between $a$ and $ga$. Put $h=s_rg\in Wg=W\sigma$. The path made of the segment of the axis from $a$ to $p$
+and of the image by $s_r$ of the segment from $p$ to $ga$ goes from $a$ to $ha$ and has length $\ell(g)$. It is
+not a geodesic segment: its two pieces are aligned at $p$ only if the axis is tangent to $H_r$, and then the
+axis is contained in $H_r$. So $\ell(h)\le d(a,ha)<\ell(g)$, and $\ell(\sigma)\le\ell(h)$.
+
+For a pair, write $v_0=\alpha u_++\beta u_-+v'$ with $v'$ orthogonal to $u_\pm$. Then
+\[
+\varphi(n)=\alpha\beta\,\ip{u_+}{u_-}\,(\tau_m^n+\tau_m^{-n})+\ip{v'}{U^nv'} ,
+\]
+and the last term is a combination of the $\zeta^n$ with $|\zeta|=1$. Comparing with
+\cite[Lemma~3]{SalemLattices} we get
+\[
+\ip{v_0}{u_+}\,\ip{v_0}{u_-}=A\,\ip{u_+}{u_-},\qquad A>0 .
+\]
+As $\ip{u_+}{u_-}<0$, the two numbers on the left have opposite signs. So the function
+$t\mapsto\ip{v_0}{e^tu_++e^{-t}u_-}$ vanishes exactly once: the axis meets the mirror of $v_0$ at one point.
+\end{proof}
+
+In \cite{SalemTwist} the fact that the mirror of $v_0$ meets the axis was proved for $c\ge\frac12$ only; the
+argument above gives it for every pair.
+
+\begin{proposition}\label{prop:axis}
+Let $\sigma\in\operatorname{Stab}(C)$ be hyperbolic. Then its axis lies in the closure of $C$; so it crosses no
+mirror.
+\end{proposition}
+\begin{proof}
+Let $\delta$ be the root of a wall of $C$, negative on $C$, and $y\in C$. Write $y=\alpha u_++\beta u_-+y'$
+with $y'$ orthogonal to $u_\pm$; then $\alpha,\beta>0$. For all $n\in\Z$,
+$\ip{\sigma^ny}\delta<0$, and $\sigma^ny=\alpha\lambda^nu_++\beta\lambda^{-n}u_-+\sigma^ny'$ with
+$\lambda=\lambda(\sigma)$ and $\sigma^ny'$ bounded. Dividing by $\lambda^{|n|}$ and letting $n\to\pm\infty$ we
+get $\ip{u_+}\delta\le0$ and $\ip{u_-}\delta\le0$. So $\ip x\delta\le0$ for every point $x$ of the axis and
+every wall of $C$: the axis is in the closure of $C$. A mirror does not separate two points of this closure.
+\end{proof}
+
+\begin{proposition}\label{prop:det}
+Let $\sigma\in\operatorname{Stab}(C)$ and $g=w\sigma$ with $w\in W$. If $g$ preserves a chamber, then $g$ is
+conjugate to $\sigma$ by an element of $W$, and $\det g=\det\sigma$. Consequently, if $w$ is a product of an
+odd number of reflections, then $g$ preserves no chamber; and if moreover $g$ is hyperbolic and its axis is
+contained in no mirror, then its axis crosses a mirror.
+\end{proposition}
+\begin{proof}
+Let $g(uC)=uC$ with $u\in W$. Then $u^{-1}gu$ belongs to $\operatorname{Stab}(C)$ and to the coset $W\sigma$,
+because $W$ is normal; so $u^{-1}gu=\sigma$. A reflection has determinant $-1$. If the axis of a hyperbolic
+$g$ meets no mirror, it lies in one chamber, and $g$ preserves this chamber.
+\end{proof}
+
+\begin{proposition}\label{prop:part}
+Let $(C;\rho_1,\dots,\rho_k;\sigma)$ be a word of a hyperbolic $g\in\Op$ along its axis, and let $\Gamma'$ be a
+finite set of roots $\sigma^i\rho_j$, stable under $\sigma$, connected as a graph, whose span contains a vector
+of negative norm. Let $d'$ be the order of the permutation of $\Gamma'$ induced by $\sigma$. Then
+$\lambda(g)^{d'}\ge\lam$; $\lambda(g)^{d'}\ge\theta_0=1.32471\ldots$ if $d'\ge2$; and
+$\lambda(g)^{d'}\ge(1+\sqrt5)/2$ if $d'\ge3$.
+\end{proposition}
+\begin{proof}
+This is the proof of \cite[Theorem~2]{SalemTwist} with $\Gamma'$ in place of $\Gamma_h$. The span $E'$ of
+$\Gamma'$ is non-degenerate, $\sigma^{d'}$ is the identity on $E'$, and every element of $\Gamma'$ occurs in
+the word of $g^{d'}$. If two elements of $\Gamma'$ have a product $\le-3$, the sub-word made of one occurrence
+of each of them and of $\sigma^{d'}$ gives $\lambda(g)^{d'}\ge(7+3\sqrt5)/2$. Otherwise the sub-word made of one
+occurrence of each element of $\Gamma'$ and of $\sigma^{d'}$ acts on $E'$ as a Coxeter element of the Coxeter
+group of $\Gamma'$, and \cite[Theorem~1.3]{McMullen} with \cite[Lemma~9]{SalemTwist} gives the three bounds,
+$\sigma$ inducing an automorphism of order $d'$ of the weighted graph $\Gamma'$.
+\end{proof}
+
+In \cite{SalemTwist} the statement was made for the whole component $\Gamma_h$; Proposition~\ref{prop:part}
+allows the part with the smallest $d'$. No finiteness of $\Gamma$ and no hypothesis on $\sigma$ are needed
+here, since $\Gamma'$ is finite and $\sigma^{d'}$ is the identity on $E'$.
+
+\section{Verification}\label{sec:verification}
+
+The program \texttt{two\_exponents.py} of the repository named below checks, with exact integer arithmetic,
+the identities of Proposition~\ref{prop:id} on the $576$ pairs of \cite{SalemExp3} for $1\le n\le80$, together
+with the definition of $\varphi$ by second differences \cite{SalemLattices} and the inequality $\psi(n)\le1$
+for the ten pairs of mass less than $\frac12$; the classification by the mass, computed from $m_c$, agrees with
+the one obtained from the lattices in \cite{SalemTwist}. It then produces the table of
+Section~\ref{sec:data} and checks the identities again for $1\le n\le30$. The formula of
+Example~\ref{ex:deg2} is compared with the coefficients. The identity $S_{m+1}=xS_m+\eps P^*(1-x)$ and the
+inequality used for Corollary~\ref{cor:C}(c) are checked in Lean~4 with Mathlib, file
+\texttt{SalemLean/TwoExponents.lean} of \url{https://github.com/elezior/salem-lean}; the statements of this
+note are not formalised. Searches on arXiv, Zenodo and GitHub (18 December 2026) found no statement of
+Proposition~\ref{prop:id} or of Theorem~\ref{thm:raise}. I could not consult the papers of Boyd
+\cite{BoydDuke} and of Bertin and Boyd \cite{BertinBoyd} on the Salem numbers produced with the exponent $1$;
+related facts may be there.
+
+\subsection*{Acknowledgements} The computations and the writing were carried out with the assistance of an AI
+system (Claude, Anthropic), under my direction; I take responsibility for the content. The work has not been
+refereed. Code, data and logs: \url{\thisrepo}; this preprint, all versions: \thisdoi.
+
+\begin{thebibliography}{99}
+\bibitem{BertinBoyd} M.-J. Bertin and D. W. Boyd, \emph{A characterization of two related classes of Salem
+numbers}, J. Number Theory \textbf{50} (1995), 309--317.
+\bibitem{BoydDuke} D. W. Boyd, \emph{Small Salem numbers}, Duke Math. J. \textbf{44} (1977), 315--328.
+\bibitem{Lehmer} D. H. Lehmer, \emph{Factorization of certain cyclotomic functions}, Ann. of Math. (2)
+\textbf{34} (1933), 461--479.
+\bibitem{McMullen} C. T. McMullen, \emph{Coxeter groups, Salem numbers and the Hilbert metric}, Publ. Math.
+Inst. Hautes \'Etudes Sci. \textbf{95} (2002), 151--183.
+\bibitem{Salem45} R. Salem, \emph{Power series with integral coefficients}, Duke Math. J. \textbf{12} (1945),
+153--172.
+\bibitem{SalemLevel} T. A. Salem, \emph{Salem's construction at a bounded level: limit points and the gap at
+$1$}, preprint, Zenodo (2026), doi:10.5281/zenodo.24662277.
+\bibitem{SalemExp3} T. A. Salem, \emph{Salem's construction with exponent at least three does not go below
+Lehmer's number}, preprint, Zenodo (2026), doi:10.5281/zenodo.25092717.
+\bibitem{SalemLattices} T. A. Salem, \emph{Salem's construction, root lattices and circulant polynomials},
+preprint, Zenodo (2026), doi:10.5281/zenodo.25122079.
+\bibitem{SalemUnsigned} T. A. Salem, \emph{Circulant polynomials without positive coefficients and Lehmer's
+number}, preprint, Zenodo (2026), doi:10.5281/zenodo.25125829.
+\bibitem{SalemTwist} T. A. Salem, \emph{Salem's construction with exponent two: reflections and the twist of a
+pair}, preprint, Zenodo (2026), doi:10.5281/zenodo.25377800.
+\end{thebibliography}
+
+\end{document}

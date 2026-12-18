@@ -1,0 +1,48 @@
+﻿=== Part A: the 576 pairs with exponent 2 and 203/200 <= tau <= 13/10
+pairs: 576  by mass (A: c > 1/2, B: c = 1/2, C: c < 1/2): {'A': 440, 'B': 126, 'C': 10}
+(a) psi(n) = 1 + f_n(P,1) for 1 <= n <= 80: 576 of 576
+(b) phi(1) = |P(0)| - 1: 576 of 576   values of |P(0)|: {1: 538, 2: 38}
+(c) phi(n) = 2 f_n - f_(n+1) - f_(n-1) for 1 <= n <= 80: 576 of 576
+(d) psi(n) <= 1 for 1 <= n <= 80, pairs of mass < 1/2: 10 of 10
+pairs of mass < 1/2: index, c, eps, |P(0)|, tau_1, tau_2, first n with psi(n) = 1, tau_1^n
+   484  c = 1/10  eps -1  |P(0)| 1  tau_1 1.176281  tau_2 1.293486  n = 4  tau_1^n = 1.914450
+   501  c = 1/8   eps -1  |P(0)| 1  tau_1 1.176281  tau_2 1.293486  n = 3  tau_1^n = 1.627545
+   508  c = 1/8   eps -1  |P(0)| 1  tau_1 1.176281  tau_2 1.280638  n = 3  tau_1^n = 1.627545
+   523  c = 0     eps +1  |P(0)| 1  tau_1 1.176281  tau_2 1.280638  n = 2  tau_1^n = 1.383637
+   526  c = 0     eps +1  |P(0)| 1  tau_1 1.202617  tau_2 1.286396  n = 2  tau_1^n = 1.446287
+   534  c = 1/6   eps -1  |P(0)| 1  tau_1 1.176281  tau_2 1.261231  n = 2  tau_1^n = 1.383637
+   535  c = 0     eps +1  |P(0)| 1  tau_1 1.240726  tau_2 1.293486  n = 2  tau_1^n = 1.539402
+   536  c = 0     eps +1  |P(0)| 1  tau_1 1.216392  tau_2 1.267296  n = 2  tau_1^n = 1.479609
+   537  c = 0     eps +1  |P(0)| 1  tau_1 1.230391  tau_2 1.280638  n = 2  tau_1^n = 1.513863
+   539  c = 1/4   eps -1  |P(0)| 1  tau_1 1.176281  tau_2 1.280638  n = 2  tau_1^n = 1.383637
+=== Example: P = x^2 - 5x + 3
+S_1 = [1, -2, -2, 1]  S_2 = [1, -5, 6, -5, 1]  (constant term first)
+psi(1..14) = [-2, 0, -8, -16, -50, -126, -338, -880, -2312, -6048, -15842, -41470, -108578, -284256]
+closed form 1 + (9/5)(-1)^n - (2/5)(t^n + t^-n), t = (3 + sqrt 5)/2: max error 5.820766091346741e-11
+=== Part B: Pisot polynomials of small degree and height
+seconds: 14
+degree  height  Pisot   A     B     C   no root | mass < 1/2: with a positive coefficient, without | smallest tau_2 without
+   2     40    1523   114    37  1369     3   |     1  1368 | 3.73205
+   3      9     867   192   108   556    11   |    14   542 | 2.61803
+   4      5     745   116    29   589    11   |    47   542 | 2.08102
+   5      4    1545   265   178  1077    25   |    80   997 | 2.04249
+   6      3    1237   184    23  1000    30   |   134   866 | 1.68491
+   7      2     414   105    41   227    41   |    65   162 | 1.66105
+   8      2     796   139    15   608    34   |   149   459 | 1.52306
+   9      1      23     4     3     7     9   |     7     0 | -
+  10      1      23     1     0    15     7   |    15     0 | -
+  11      1      37     3     2    16    16   |    16     0 | -
+  12      1      35     0     0    27     8   |    27     0 | -
+total          7245  1123   436  5491   195   |   555  4936
+identity (a) fails for 0 pairs; identity (b) fails for 0 pairs (all pairs with a root, 1 <= n <= 30)
+largest weight a among the pairs without positive coefficient: 37.000
+pairs without positive coefficient: smallest value of log(tau_2) / log(tau_1)^(2/3): 0.9235 ; smallest tau_1: 1.28064
+pairs of mass < 1/2 without positive coefficient, smallest tau_2:
+   tau_2 1.52306  tau_1 1.36000  P [1, 1, 1, 0, -1, -2, -1, -1, 1]  psi(1..10) [0, 0, 0, 0, 0, 0, -2, -2, -4, -4]
+   tau_2 1.54720  tau_1 1.28064  P [-1, 0, 0, 1, 1, -1, 0, -2, 1]  psi(1..10) [0, 0, 0, 0, 0, -2, -2, -4, -4, -6]
+   tau_2 1.64558  tau_1 1.42501  P [1, 1, 0, 0, 0, -1, -2, -1, 1]  psi(1..10) [0, 0, 0, -1, -1, -1, -2, -4, -7, -9]
+   tau_2 1.64558  tau_1 1.40127  P [1, 1, 1, 0, -1, -1, -2, -1, 1]  psi(1..10) [0, 0, -1, 0, -1, -1, -2, -4, -7, -9]
+   tau_2 1.64558  tau_1 1.36000  P [1, 2, 1, 0, -1, -2, -2, -1, 1]  psi(1..10) [0, -1, 0, 0, -1, -1, -2, -4, -6, -6]
+   tau_2 1.66105  tau_1 1.28064  P [-1, -1, 1, 1, 1, 0, -1, -2, 1]  psi(1..10) [0, -1, 0, 0, -1, -2, -3, -5, -5, -7]
+   tau_2 1.66105  tau_1 1.45799  P [1, 1, 0, 0, -1, -2, -1, 1]  psi(1..10) [0, 0, 0, -1, 0, -1, -3, -5, -7, -11]
+   tau_2 1.68491  tau_1 1.50614  P [1, 1, 0, -1, -2, -1, 1]  psi(1..10) [0, 0, 0, 0, 0, -2, -4, -4, -8, -12]

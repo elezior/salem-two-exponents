@@ -1,0 +1,32 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite the preprint below."
+title: "Salem's construction: the exponents one and two of a Pisot polynomial. Paper, program and logs"
+type: software
+authors:
+  - family-names: Salem
+    given-names: Timothy Alec
+doi: 10.5281/zenodo.25382987
+url: "https://doi.org/10.5281/zenodo.25382987"
+repository-code: "https://github.com/elezior/salem-two-exponents"
+license: Apache-2.0
+version: "1"
+date-released: 2026-12-18
+keywords:
+  - Salem numbers
+  - Pisot numbers
+  - Salem's construction
+  - Lehmer's problem
+  - Lorentzian lattices
+preferred-citation:
+  type: generic
+  authors:
+    - family-names: Salem
+      given-names: Timothy Alec
+  title: "Salem's construction: the exponents one and two of a Pisot polynomial"
+  year: 2026
+  month: 12
+  publisher:
+    name: Zenodo
+  doi: 10.5281/zenodo.25382987
+  url: "https://doi.org/10.5281/zenodo.25382987"
+  notes: "Preprint"
