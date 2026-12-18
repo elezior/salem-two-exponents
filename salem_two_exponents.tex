@@ -31,7 +31,7 @@
 of a Pisot polynomial}
 \author{Timothy Alec Salem}
 \address{Independent researcher}
-\date{18 December 2026}
+\date{18 December 2026 (version 2)}
 \subjclass[2020]{11R06, 11H56, 20F55}
 \keywords{Salem numbers, Pisot numbers, Salem's construction, Lehmer's problem, Lorentzian lattices}
 \dedicatory{To the memory of my great-grandfather Rapha\"el Salem (1898--1963)}
@@ -40,23 +40,22 @@ of a Pisot polynomial}
 
 \begin{abstract}
 Let $P$ be the minimal polynomial of a Pisot number, $\eps=\operatorname{sgn}P(0)$, and let $\tau_m>1$ be the
-root of $z^mP+\eps P^*$ when there is one. In earlier notes every pair $(P,m)$ received a function
-$\frac12+\sum_{n\ge1}f_n(P,m)x^n$ with integer coefficients, and the pair $(P,2)$ an even Lorentzian lattice
-with an isometry $U$, a root $v_0$ and a second isometry $V=s_0U$, where $s_0$ is the reflection in $v_0$. We
-prove two identities: $\ip{v_0}{V^nv_0}=1+f_n(P,1)$ for all $n\ge1$, and $\ip{v_0}{Uv_0}=|P(0)|-1$. They have
-three consequences. (1)~If $(P,1)$ also produces a number $\tau_1$, which happens exactly when the mass of the
-pair $(P,2)$ at the point $1$ is less than $\frac12$, then $\ip{v_0}{V^nv_0}\le1$, and equality for some $n$
-implies that $\tau_1^n$ is produced with an exponent at least $2$. (2)~Suppose that Salem's construction with
-an exponent at least $2$ produces a Salem number smaller than Lehmer's number. Then there is a smallest one,
-$\tau^*$; it is produced with the exponent $2$ and with no larger one; and for every pair $(P,2)$ which
-produces it, either the
-mass at $1$ is at least $\frac12$, or $(P,1)$ produces a Salem number $\tau_1<\tau^*$ with $|P(0)|\le3$, which
-is produced by no pair with an exponent at least $2$. So the open question on the exponent $2$ splits into the
-pairs of mass at least $\frac12$, for which $V$ is not hyperbolic, and a question on the exponent $1$. (3)~Pairs
-of mass less than $\frac12$ with all $\ip{v_0}{V^nv_0}\le0$ $(n\ge1)$ exist, and are not rare: $4936$ of the
-$5491$ pairs of mass less than $\frac12$ given by $7245$ Pisot polynomials of degree at most $12$ and small
-height; none occurs among the $576$ pairs with $1.015\le\tau_2\le1.3$. We add four remarks on the core of a
-pair.
+root of $z^mP+\eps P^*$ when there is one. In earlier notes the pair $(P,2)$ received an even Lorentzian lattice
+with an isometry $U$, a root $v_0$, a second isometry $V=s_0U$, where $s_0$ is the reflection in $v_0$, and a
+number $c\ge0$, its mass at the point $1$: $V$ has finite order if $c>\frac12$, fixes an isotropic vector if
+$c=\frac12$, and is hyperbolic if $c<\frac12$. We prove two identities, $\psi(n):=\ip{v_0}{V^nv_0}=1+f_n(P,1)$
+and $\ip{v_0}{Uv_0}=|P(0)|-1$, where $\frac12+\sum_{n\ge1}f_n(P,1)x^n$ is the function attached to the pair
+$(P,1)$. Then we treat the pairs of mass less than $\frac12$; for them $(P,1)$ produces a number
+$\tau_1<\tau_2$, and $\psi(n)\le1$. (1)~\emph{Level lowering}: if $\psi(n)=1$ for some $n$, then $\tau_1$ is
+also produced by a pair $(P',m')$ with $m'\ge2$, whose mass at $1$ is at least $(n-1)/2\ge\frac12$. (2)~If
+$\psi(n)\le0$ for all $n\ge1$, then $\tau_2>203/200$, hence $\tau_2$ is at least Lehmer's number by an earlier
+result. Consequently, Salem's construction with an exponent at least $2$ produces no Salem number below Lehmer's
+number if and only if the pairs $(P,2)$ of mass at least $\frac12$ produce none: the open question on the
+exponent $2$ is reduced to the pairs for which $V$ is not hyperbolic. The proof of (2) follows the proof given
+earlier for mass $\frac12$, with a reverse Cauchy--Schwarz inequality in the place of positivity. Pairs as in
+(2) are not rare: $4936$ of the $5491$ pairs of mass less than $\frac12$ given by $7245$ Pisot polynomials of
+degree at most $12$ and small height. We add four remarks on the core of a pair. Version~1 contained the
+identities and a weaker form of the reduction.
 \end{abstract}
 
 \maketitle
@@ -83,7 +82,8 @@ of $(1,\infty)$ without Pisot numbers \cite[Theorem~3]{SalemLevel}; the bound is
 $m\ge3$ never produces a Salem number below $\lam$, and the exponent $2$ produces none in $[203/200,\lam)$
 \cite{SalemExp3}. Whether a pair $(P,2)$ can produce a Salem number below $203/200=1.015$ is open; partial
 results are in \cite{SalemLattices,SalemUnsigned,SalemTwist}. The present note does not answer this question.
-It relates the exponent $2$ to the exponent $1$ of the same polynomial.
+It relates the exponent $2$ to the exponent $1$ of the same polynomial, and reduces the question to a class of
+pairs which is defined now.
 
 \subsection*{The objects}
 For a pair $(P,m)$ put
@@ -92,7 +92,7 @@ F_{P,m}(x)=\frac12-\frac{x^mP(x)}{S_m(x)}=\frac12+\sum_{n\ge1}f_n(P,m)\,x^n .
 \]
 The $f_n(P,m)$ are integers, because $S_m(0)=\eps$; the level is $1-f_1(P,m)$. If $(P,m)$ produces $\tau_m$,
 then $F_{P,m}$ belongs to the class $\PP$ of \cite[Section~2]{SalemLevel}, and every element of $\PP$ is
-$F_{P,m}$ for exactly one pair \cite[Lemma~13]{SalemLevel}.
+$F_{P,m}$ for exactly one pair \cite[Lemma~13]{SalemLevel}; the class is recalled in Section~\ref{sec:lower}.
 
 Let $(P,2)$ produce $\tau_2$. By \cite[Theorem~7, Proposition~9, Lemma~12]{SalemLattices} there are an even
 lattice $\Lambda$ of signature $(r-1,1)$, an isometry $U$ of $\Lambda$ with spectral radius $\tau_2$ and a
@@ -102,13 +102,15 @@ vector $v_0$ of norm $2$ with $\Lambda=\Z[U,U^{-1}]v_0$, such that, with $s_0(v)
 1+\sum_{n\ge1}\psi(n)x^n=\frac{S_2(x)}{(1-x)S_1(x)},
 \end{equation}
 where $\varphi(n)=\ip{v_0}{U^nv_0}$ and $\psi(n)=\ip{v_0}{V^nv_0}$. The characteristic polynomial of $V$ is
-$S_1$ if $\eps=-1$ and $(z-1)S_1$ if $\eps=+1$. The \emph{mass at $1$} of the pair is the number $c\ge0$ of
-\cite[Lemma~2]{SalemLattices}: $c=0$ if $\eps=+1$, and $c=1/(2(2-m_c))$ if $\eps=-1$, where
-$m_c=k-2P'(1)/P(1)$; the vector $f=(U-1)^{-1}v_0$ is fixed by $V$ and $\ip ff=1-2c$. As in
+$S_1$ if $\eps=-1$ and $(z-1)S_1$ if $\eps=+1$. The \emph{mass at $1$} of a pair $(P,m)$ is the number $c\ge0$
+of \cite[Lemma~2]{SalemLattices}: $c=0$ if $\eps=+1$, and $c=1/(2(m-m_c))$ if $\eps=-1$, where
+$m_c=k-2P'(1)/P(1)$. For the pair $(P,2)$, the vector $f=(U-1)^{-1}v_0$ of $\Lambda\otimes\Q$ is fixed by $V$,
+and $\ip f{v_0}=-1$, $\ip ff=1-2c$. So $V$ fixes a vector which is timelike, isotropic or spacelike according as
+$c>\frac12$, $c=\frac12$ or $c<\frac12$; in the first case $V$ has finite order
+\cite[Theorem~13]{SalemLattices}, and in the last case $V$ is hyperbolic (Corollary~\ref{cor:C}). As in
 \cite{SalemUnsigned,SalemTwist} we say that the pair has \emph{no positive coefficient} if $\psi(n)\le0$ for
 all $n\ge1$ with $V^nv_0\ne v_0$. When the mass is less than $\frac12$ this concerns all $n\ge1$: the second
-series of \eqref{eq:HK} then has a pole in the open unit disc (Corollary~\ref{cor:C}), so $\psi$ is not
-bounded.
+series of \eqref{eq:HK} then has a pole in the open unit disc, so $\psi$ is not bounded.
 
 \subsection*{Results}
 
@@ -131,38 +133,99 @@ number, then $\tau_1^n\in\SW_1$.
 \end{itemize}
 \end{corollary}
 
-\begin{theorem}[level raising]\label{thm:raise}
-Suppose that $\SW_1$ contains a number smaller than $\lam$. Then $\SW_1$ has a smallest element $\tau^*$; it
-satisfies $\tau^*<203/200$, and the pairs of level $1$ which produce it have the exponent $2$. Let $(P,2)$ be
-one of them and $c$ its mass at $1$. Then either $c\ge\frac12$, or the following holds: $(P,1)$ produces a Salem number
-$\tau_1<\tau^*$; this number belongs to $\SW_4$ and not to $\SW_1$; and $\psi(n)\le0$ for every $n\ge1$ with
-$\tau_1^n<\tau^*$.
+The next three statements are new in version~2. They concern the pairs $(P,2)$ of mass less than $\frac12$,
+that is, by Corollary~\ref{cor:C}, those for which $(P,1)$ produces a number.
+
+\begin{theorem}[level lowering]\label{thm:lower}
+Let $(P,1)$ produce $\tau_1$, and suppose that $f_n(P,1)=0$ for some $n\ge2$. Then $\tau_1$ is produced by a
+pair $(P',m')$ with $m'\ge2$, $P'(0)<0$ and
+\begin{equation}\label{eq:Sprime}
+z^{m'}P'-P'^*=(z-1)\,\frac{S_1}{\gcd(S_1,\,z^n-1)}\,,
+\end{equation}
+whose mass at $1$ is
+\begin{equation}\label{eq:cprime}
+c'=n^2c_1+\frac{1-n}2+\sum_{d=1}^{n-1}(n-d)\,|f_d(P,1)|\ \ge\ \frac{n-1}2\,.
+\end{equation}
+Here $c_1$ is the mass of the pair $(P,1)$ at $1$: $c_1=0$ if $\eps=+1$, and $c_1=1/(2(1-m_c))$ if $\eps=-1$.
 \end{theorem}
 
-So the statement ``$\SW_1$ contains no number below $\lam$'' would follow from two statements:
+The level of $(P,1)$ is at least $2$, and the level of $(P',m')$ is $1$: the same number $\tau_1$ is obtained
+at a lower level. By Proposition~\ref{prop:id}(a) the hypothesis $f_n(P,1)=0$ means $\psi(n)=1$ for the pair
+$(P,2)$; and $c_1=c/(1-2c)$, where $c$ is the mass of $(P,2)$.
+
+\begin{theorem}\label{thm:C}
+Let $(P,2)$ produce $\tau_2$, with mass $c<\frac12$ at $1$, and suppose that $\psi(n)\le0$ for all $n\ge1$.
+Then $\tau_2>203/200$; hence $\tau_2\ge\lam$ by \cite{SalemExp3}.
+\end{theorem}
+
+For mass at least $\frac12$ the same statement is \cite[Corollary~4]{SalemUnsigned}. So \emph{every pair
+$(P,2)$ without positive coefficient produces a number at least $\lam$}, whatever its mass.
+
+\begin{theorem}[reduction]\label{thm:red}
+Let $(P,2)$ produce $\tau_2$, with mass $c<\frac12$ at $1$, and let $\tau_1<\tau_2$ be the number produced by
+$(P,1)$. Then one of the following holds.
 \begin{itemize}
-\item[(I)] no pair $(P,2)$ of mass at least $\frac12$ produces a Salem number below $\lam$;
-\item[(II)] no Salem number of $\SW_4\setminus\SW_1$ is smaller than all the elements of $\SW_1$.
+\item[(a)] $\psi(n)\le0$ for all $n\ge1$, and $\tau_2>203/200$.
+\item[(b)] $\psi(n)=1$ for some $n\ge2$, and $\tau_1$ is produced by a pair $(P',m')$ with $m'\ge2$ whose mass
+at $1$ is at least $(n-1)/2\ge\frac12$.
 \end{itemize}
-In (I) the isometry $V$ has finite order ($c>\frac12$) or fixes a point at infinity ($c=\frac12$), and the
-methods of \cite{SalemUnsigned,SalemTwist} apply; what they leave open is described at the end of the
-introduction of \cite{SalemTwist}. Statement (II) concerns the exponent $1$ with $|P(0)|\le3$; I have no
-method for it. Neither (I) nor (II) is proved here. Of the $576$ pairs with $203/200\le\tau_2\le13/10$
+\end{theorem}
+
+\begin{corollary}\label{cor:equiv}
+The following two statements are equivalent.
+\begin{itemize}
+\item[(i)] No pair $(P,m)$ with $m\ge2$ produces a Salem number smaller than $\lam$; that is,
+$\SW_1\subset[\lam,\infty)$.
+\item[(ii)] No pair $(P,2)$ whose mass at $1$ is at least $\frac12$ produces a Salem number smaller than $\lam$.
+\end{itemize}
+If they do not hold, then $\SW_1$ has a smallest element, this element is smaller than $203/200$, and every
+pair of level $1$ which produces it has the exponent $2$ and a mass at least $\frac12$ at $1$.
+\end{corollary}
+
+Neither (i) nor (ii) is proved here. Statement (ii) concerns the pairs for which $V$ is not hyperbolic. For
+$c>\frac12$ the number $\tau_2$ is the root of a circulant polynomial with the positivity property
+\cite[Theorem~13]{SalemLattices}, and every such polynomial comes from a pair $(P,m)$, $m\ge2$, of mass larger
+than $\frac12$ \cite[Proposition~2]{SalemUnsigned}; so for these pairs (ii) is equivalent to a positive answer
+to Question~19 of \cite{SalemLattices}, the exponents $m\ge3$ being settled by \cite{SalemExp3}. Statement
+(ii) is known for the pairs without positive coefficient \cite{SalemUnsigned} and for the pairs whose core has
+finite order and whose twist is at most $32$ \cite{SalemTwist}. By the end of the introduction of
+\cite{SalemTwist}, a pair of mass at least $\frac12$ is not covered by these results only if, for every word of
+$U$ along its axis, either the core has finite order, all the letters are thin and the twist is at least $33$,
+or the core has infinite order and neither \cite[Theorem~2]{SalemTwist} nor \cite{SalemUnsigned} applies. The
+third case left open there, a hyperbolic core, occurs only for mass less than $\frac12$; by
+Theorem~\ref{thm:red} it is no longer a separate case. Of the $576$ pairs with $203/200\le\tau_2\le13/10$ of
 \cite{SalemExp3}, $566$ have mass at least $\frac12$.
 
+\subsection*{Method}
+Theorem~\ref{thm:lower} is a computation in the class $\PP$: from the function $F_{P,1}$ one builds a second
+function of $\PP$ with the same pole and with weight $1$. In the lattice of the pair $(P,2)$ the hypothesis
+says that $v_0-V^nv_0$ is a root, and the new pair is the one of the isometry $V$ and of this root
+(Remark~\ref{rem:lattice}). Theorem~\ref{thm:C} is proved as \cite[Theorem~3]{SalemUnsigned}, which is the case
+$c=\frac12$. There the form is positive semidefinite on the orthogonal of $f$. For $c<\frac12$ this orthogonal
+has one negative square; but a window of $N\ge3$ roots $V^nv_0$ with pairwise non-positive products gives a
+vector of negative norm in it, and the reverse Cauchy--Schwarz inequality with this vector replaces positivity
+(Lemma~\ref{lem:L}). The price is small: the windows of lengths $33$ and $58$ of \cite{SalemUnsigned} become
+windows of lengths $35$ and $60$.
+
+\subsection*{Version 1}
+Version~1 of this note (18 December 2026) contained Proposition~\ref{prop:id}, Corollary~\ref{cor:C}, the
+example and the first table of Section~\ref{sec:data}, Section~\ref{sec:core}, and, in the place of Theorems
+\ref{thm:lower}, \ref{thm:C} and \ref{thm:red}, a weaker statement: if $\SW_1$ has an element below $\lam$ and
+a pair $(P,2)$ of mass less than $\frac12$ produces the smallest one, then $\tau_1$ is a Salem number which no
+pair of level $1$ produces. By Corollary~\ref{cor:equiv} there is no such pair.
+
 \subsection*{Pairs without positive coefficient}
-In \cite{SalemUnsigned} the pairs of mass at least $\frac12$ without positive coefficient were shown to
-produce numbers at least $\lam$. For mass less than $\frac12$ the ten pairs of the list of \cite{SalemExp3}
-all have a positive coefficient, and by Corollary~\ref{cor:C}(b) each of them gives a power of $\tau_1$ in
-$\SW_1$. This is not general: Section~\ref{sec:data} gives $4936$ pairs of mass less than $\frac12$ without
-positive coefficient, the simplest being $P=z^2-5z+3$.
+The ten pairs of mass less than $\frac12$ in the list of \cite{SalemExp3} all have a positive coefficient, and
+Theorem~\ref{thm:lower} applies to each of them (Section~\ref{sec:data}). This is not general:
+Section~\ref{sec:data} gives $4936$ pairs of mass less than $\frac12$ without positive coefficient, the
+simplest being $P=z^2-5z+3$. Theorem~\ref{thm:C} is about these.
 
 \subsection*{The core} Section~\ref{sec:core} contains four remarks which complete \cite{SalemTwist}: the core
 of a pair has a strictly smaller spectral radius; the axis of a hyperbolic core crosses no mirror; an isometry
 which differs from the core by an odd number of reflections preserves no chamber; and the twist theorem holds
 for every part of the mirrors which is stable under the core and carries the negative square.
 
-\section{Proofs}\label{sec:proofs}
+\section{Proofs of Proposition \ref{prop:id} and Corollary \ref{cor:C}}\label{sec:proofs}
 
 \begin{proof}[Proof of Proposition \ref{prop:id}]
 (a) We have $S_2=x\,S_1+\eps P^*\,(1-x)$. Hence
@@ -204,21 +267,305 @@ $\varphi(1)\le2(1-A)+A(\tau_2+\tau_2^{-1})<3$ if $\tau_2+\tau_2^{-1}<3$. As $\va
 $\varphi(1)\le2$, and $|P(0)|\le3$ by Proposition~\ref{prop:id}(b).
 \end{proof}
 
-\begin{proof}[Proof of Theorem \ref{thm:raise}]
-Let $\tau'\in\SW_1$ with $\tau'<\lam$. By \cite[Theorem~3]{SalemLevel} there is $c_1>0$ with
-$\SW_1\subset(1+c_1,\infty)$, and $\SW_1\cap[1+c_1,\tau']$ is finite, since there is no Pisot number below
-$1.32$. So $\SW_1$ has a smallest element $\tau^*\le\tau'$. By \cite{SalemExp3} a pair $(P,m)$ with $m\ge3$
-produces no Salem number below $\lam$, and a pair $(P,2)$ none in $[203/200,\lam)$. So $\tau^*<203/200$, and the
-pairs of level $1$ which produce it have $m=2$.
+\section{Level lowering: proof of Theorem \ref{thm:lower}}\label{sec:lower}
 
-Let $(P,2)$ produce $\tau^*$, with $c<\frac12$. By Corollary~\ref{cor:C}(a), $(P,1)$ produces $\tau_1<\tau^*$.
-A reciprocal quadratic unit larger than $1$ is at least $(3+\sqrt5)/2$; so $\tau_1$ is a Salem number. The
-level of $(P,1)$ is $1+|P(0)|\le4$ by Corollary~\ref{cor:C}(c), so $\tau_1\in\SW_4$; and $\tau_1\notin\SW_1$
-because $\tau_1<\tau^*$. Finally, if $\psi(n)=1$ for some $n\ge1$, then $\tau_1^n\in\SW_1$ by
-Corollary~\ref{cor:C}(b), hence $\tau_1^n\ge\tau^*$; and $\psi(n)\le1$ always.
+We use the notation of \cite[Section~2]{SalemLattices}. For $\zeta\in\T$ let
+$P_\zeta(x)=(\zeta+x)/(\zeta-x)=1+2\sum_{j\ge1}\bar\zeta^jx^j$, and for $a=1/\tau\in(0,1)$ let
+\[
+e_a=-\frac\tau2\bigl(P_a+P_{1/a}\bigr)=-\tau\Bigl(1+\sum_{j\ge1}(\tau^j+\tau^{-j})x^j\Bigr).
+\]
+The class $\PP$ consists of the functions
+\begin{equation}\label{eq:classP}
+F=2\rho\,e_a+\sum_{\zeta\in Z}m_\zeta P_\zeta,\qquad \rho>0,\quad m_\zeta=m_{\bar\zeta}>0,
+\end{equation}
+with $Z\subset\T$ finite and stable under conjugation, such that $F-\frac12\in x\Z[[x]]$. The number $\tau=1/a$
+is the \emph{pole} of $F$ and $w(F)=1-F'(0)$ its \emph{weight}. If $(P,m)$ produces $\tau$, then $F_{P,m}$
+belongs to $\PP$, its pole is $\tau$ and its weight is the level of $(P,m)$; and every $F\in\PP$ is equal to
+$F_{P,m}$ for exactly one pair $(P,m)$, which produces the pole of $F$ \cite[Lemma~13]{SalemLevel}. The
+coefficient of $P_1$ in \eqref{eq:classP} ($0$ if $1\notin Z$) is the mass at $1$
+\cite[Lemma~2]{SalemLattices}.
+
+\begin{proof}[Proof of Theorem \ref{thm:lower}]
+Write $\tau=\tau_1$, write $F=F_{P,1}$ in the form \eqref{eq:classP}, and put $f_j=f_j(P,1)$ for $j\ge1$,
+$f_0=1$ and $f_{-j}=f_j$. Expanding $P_\zeta$ and $e_a$, and using $F(0)=\frac12$ for $j=0$, we get
+\begin{equation}\label{eq:fj}
+f_j=2\sum_{\zeta\in Z}m_\zeta\,\zeta^j-2\rho\,\tau\,(\tau^j+\tau^{-j})\qquad(j\in\Z).
+\end{equation}
+Let $\kappa_n(z)=\sum_{|d|<n}(n-|d|)z^d=(1+z+\dots+z^{n-1})(1+z^{-1}+\dots+z^{-(n-1)})$. Then
+\begin{equation}\label{eq:kappa}
+\kappa_n(z)\,(2-z-z^{-1})=2-z^n-z^{-n},
+\end{equation}
+$\kappa_n(1)=n^2$, $\kappa_n(\tau)=\kappa_n(\tau^{-1})>0$, and for $\zeta\in\T$ we have
+$\kappa_n(\zeta)=|1+\zeta+\dots+\zeta^{n-1}|^2\ge0$, with equality exactly when $\zeta^n=1\ne\zeta$. Put
+\[
+s'_j=\sum_{|d|<n}(n-|d|)\,f_{j+d}\qquad(j\in\Z).
+\]
+These are integers, $s'_{-j}=s'_j$, and by \eqref{eq:fj}
+\begin{equation}\label{eq:sj}
+s'_j=2\sum_{\zeta\in Z}m_\zeta\,\kappa_n(\zeta)\,\zeta^j-2\rho\,\kappa_n(\tau)\,\tau\,(\tau^j+\tau^{-j}) .
+\end{equation}
+The sequence $s'$ is the image of the sequence $f$ under the operator $\kappa_n(T)$, where $T$ is the shift;
+so by \eqref{eq:kappa}, $2s'_j-s'_{j+1}-s'_{j-1}=2f_j-f_{j+n}-f_{j-n}$ for all $j$. For $j=0$ this reads
+\begin{equation}\label{eq:s01}
+s'_0-s'_1=f_0-f_n=1 .
+\end{equation}
+By \cite[Theorem~4]{SalemLattices}, $f_d\le0$ for all $d\ge1$; and $f_1=-P(0)/S_1(0)=-|P(0)|\le-1$. Hence
+\[
+s'_0=n+2\sum_{d=1}^{n-1}(n-d)f_d\le n+2(n-1)f_1\le2-n .
+\]
+Let $c_1$ be the coefficient of $P_1$ in $F$ ($c_1=0$ if $1\notin Z$) and put
+\[
+c'=n^2c_1+\frac{1-s'_0}2\ \ge\ \frac{n-1}2>0,\qquad \rho'=\rho\,\kappa_n(\tau)>0,\qquad
+m'_\zeta=m_\zeta\,\kappa_n(\zeta)>0\quad(\zeta\in Z'),
+\]
+where $Z'$ is the set of the $\zeta\in Z$ with $\zeta^n\ne1$. Let
+\[
+G=2\rho'\,e_a+\sum_{\zeta\in Z'}m'_\zeta P_\zeta+c'\,P_1 .
+\]
+For $j\ge1$ the coefficient of $x^j$ in $G$ is
+$2\sum_{Z'}m'_\zeta\zeta^j+2c'-2\rho'\tau(\tau^j+\tau^{-j})$, which by \eqref{eq:sj} is equal to
+$s'_j-2n^2c_1+2c'=s'_j+1-s'_0$, an integer; the same computation with $j=0$ gives $2G(0)=1$. So $G$ belongs to
+$\PP$, with pole $\tau$, and by \eqref{eq:s01} its weight is $1-(s'_1+1-s'_0)=1$. Hence $G=F_{P',m'}$ for a
+pair $(P',m')$ which produces $\tau$ and has level $1$, that is $m'\ge2$. The mass of this pair at $1$ is
+$c'>0$, so $\eps'=-1$, that is $P'(0)<0$; and $c'$ is the number \eqref{eq:cprime}, because $f_d\le0$.
+
+It remains to prove \eqref{eq:Sprime}. Let $S'=z^{m'}P'-P'^*$. The poles of $F_{P',m'}=\frac12-x^{m'}P'/S'$ are
+the roots of $S'$, because $P'$ and $P'^*$ are coprime; and the poles of $G$ are $\tau^{\pm1}$, $1$ and the
+points of $Z'$, all simple. In the same way the roots of $S_1$ are $\tau^{\pm1}$ and the points of $Z$, all
+simple. So the monic polynomials $S'$ and $(z-1)S_1/\gcd(S_1,z^n-1)$ have the same roots, all simple.
 \end{proof}
 
-\section{Pairs of mass less than $\frac12$ without positive coefficient}\label{sec:data}
+\begin{remark}\label{rem:lattice}
+Let $(P,2)$ produce $\tau_2$, with mass less than $\frac12$, and let $\psi(n)=1$. In the lattice $\Lambda$ the
+vector $r=v_0-V^nv_0$ has norm $4-2\psi(n)=2$ and is orthogonal to $f$, and
+$\ip r{V^jr}=2\psi(j)-\psi(j+n)-\psi(j-n)=2f_j-f_{j+n}-f_{j-n}$ for all $j\in\Z$. By the proof above and
+\cite[Lemma~3]{SalemLattices} this is the sequence $\varphi'(j)$ of the pair $(P',m')$. So $z^j\mapsto V^jr$
+maps the lattice of $(P',m')$ \cite[Theorem~7]{SalemLattices} isometrically onto the sublattice
+$\Z[V,V^{-1}]r$ of $\Lambda$ (this sublattice is non-degenerate: its radical would be a rational isotropic line
+preserved by $V$; but a hyperbolic isometry of a Lorentzian space preserves only two isotropic lines, those of
+its axis, and they are not rational). The isometry of the new lattice is the restriction of $V$ and its root is $r$: level
+lowering replaces $(U,v_0)$ by $(V,\,v_0-V^nv_0)$. The mass \eqref{eq:cprime} is at least $\frac12$, so for
+the new pair the isometry $s_rV$ is not hyperbolic.
+\end{remark}
+
+\section{Pairs without positive coefficient: proof of Theorem \ref{thm:C}}\label{sec:C}
+
+Throughout this section $(P,2)$ produces $\tau_2$, its mass at $1$ is $c<\frac12$, and $\Lambda$, $U$, $v_0$,
+$V$, $f$ are as in the introduction. Put $\alpha_n=V^nv_0$ for $n\in\Z$. Then
+$\ip{\alpha_m}{\alpha_n}=\psi(m-n)$, with $\psi(0)=2$ and $\psi(-n)=\psi(n)$, and
+\begin{equation}\label{eq:falpha}
+\ip f{\alpha_n}=-1\quad(n\in\Z),\qquad \ip ff=1-2c=\frac1\kappa\quad\text{with }\kappa\ge1,
+\end{equation}
+because $Vf=f$ and $\ip f{v_0}=-1$. For a function $s:\Z\to\R$ with finite support put
+$\xi_s=\sum_ns(n)\alpha_n$. We assume that $w(n):=-\psi(n)\ge0$ for all $n\ne0$, and put $w(0)=0$.
+
+\subsection*{The budget}
+By Corollary~\ref{cor:C}(a) the pair $(P,1)$ produces $\tau_1<\tau_2$, and the other roots of $S_1$ lie on
+$\T$. So the second series of \eqref{eq:HK} converges for $|x|<1/\tau_1$, and its sum vanishes at
+$x=1/\tau_2$, because $S_2(1/\tau_2)=0$. Hence
+\begin{equation}\label{eq:budget}
+\sum_{n\ge1}w(n)\,\tau_2^{-n}=1 .
+\end{equation}
+Moreover $S_2(\tau_1)=\tau_1(\tau_1-1)P(\tau_1)\ne0$ by the proof of Corollary~\ref{cor:C}(a), and
+$S_2(1/z)=\eps z^{-k-2}S_2(z)$; so $S_2(1/\tau_1)\ne0$, the point $1/\tau_1\in(0,1)$ is a pole of the series,
+and
+\begin{equation}\label{eq:unbounded}
+\text{the sequence $w(n)$ is not bounded.}
+\end{equation}
+
+\subsection*{A Lorentzian inequality}
+
+\begin{lemma}\label{lem:L}
+Let $X\subset\Z$ be a finite set with $N\ge3$ elements, and let $s:\Z\to\R$ have finite support and
+$\sum_ns(n)=0$. Then
+\[
+\ip{\xi_s}{\xi_s}\ \ge\ -\frac1{N(N-2)}\Bigl(\sum_{y\in X}\ip{\xi_s}{\alpha_y}\Bigr)^2 .
+\]
+\end{lemma}
+\begin{proof}
+The orthogonal $f^\perp$ of $f$ in $\Lambda\otimes\R$ has signature $(r-2,1)$, because $\ip ff>0$. By
+\eqref{eq:falpha} the vectors $\beta_n=\alpha_n+\kappa f$ lie in $f^\perp$, and
+$\ip{\beta_m}{\beta_n}=\psi(m-n)-\kappa$. Let $b=\sum_{y\in X}\beta_y$. Then
+\[
+\ip bb=2N-\sum_{y\ne y'}w(y-y')-\kappa N^2\ \le\ -N(N-2)<0 ,
+\]
+the sum being over the ordered pairs of distinct elements of $X$. As $\sum_ns(n)=0$, we have
+$\xi_s=\sum_ns(n)\beta_n\in f^\perp$ and $\ip{\xi_s}b=\sum_{y\in X}\ip{\xi_s}{\alpha_y}$. In a space with one
+negative square the orthogonal of a vector of negative norm is positive definite. So, writing
+$\xi_s=tb+\xi'$ with $\ip{\xi'}b=0$, we get
+$\ip{\xi_s}{\xi_s}\ge t^2\ip bb=\ip{\xi_s}b^2/\ip bb\ge-\ip{\xi_s}b^2/(N(N-2))$.
+\end{proof}
+
+When $c=\frac12$ the vector $f$ is isotropic, the form is positive semidefinite on $f^\perp$, and one has
+$\ip{\xi_s}{\xi_s}\ge0$ in the place of the lemma; this is the inequality used in \cite{SalemUnsigned}.
+
+\subsection*{The local lemma}
+
+\begin{lemma}[local lemma]\label{lem:local}
+Let $X\subset\Z$ have $N\ge3$ elements and let $\delta\ge\sum_{y'\in X}w(y-y')$ for every $y\in X$. Let
+$x\notin X$, $k_1=\sum_{y\in X}w(x-y)$ and $k_2=\sum_{y\in X}w(x-y)^2$, and suppose $\delta\le2(k_1+2)$. Put
+\begin{align*}
+A_2&=2N(N-2)+2(N-2)(k_1+1)+(k_1+2)^2,\\
+A_1&=2N(N-2)\,k_2-2(N-2)\,k_1(k_1+\delta)-2\delta\,k_1(k_1+2),\\
+A_0&=2N(N-2)\,k_2-2(N-2)(1-\delta)\,k_1^2+\delta^2k_1^2 .
+\end{align*}
+Then $A_2t^2-A_1t+A_0\ge0$ for all $t\ge0$. In particular, if $A_1>0$, then $A_1^2\le4A_2A_0$.
+\end{lemma}
+\begin{proof}
+Let $t\ge0$ and $\beta=(k_1+t)/N\ge0$. Let $n(y)=w(x-y)$ and $g(y)=n(y)-\beta$ for $y\in X$, and let $s$ be
+equal to $g$ on $X$, to $t$ at $x$ and to $0$ elsewhere; then $\sum s=k_1-\beta N+t=0$. We have
+\[
+\tfrac12\ip{\xi_s}{\xi_s}=\sum_Xg^2+t^2-\tfrac12\sum_{y\ne y'}g(y)g(y')\,w(y-y')-t\sum_Xn\,g .
+\]
+Put $d(y)=\sum_{y'\in X}w(y-y')\le\delta$ and $D=\sum_{y\in X}d(y)$. Then
+\[
+-\tfrac12\sum_{y\ne y'}g(y)g(y')\,w(y-y')=-\tfrac12\sum_{y\ne y'}n(y)n(y')\,w(y-y')+\beta\sum_Xn\,d
+-\tfrac12\beta^2D\ \le\ \beta\,\delta\,k_1 ,
+\]
+as in \cite[Lemma~7]{SalemUnsigned}. With $\sum g^2=k_2-2\beta k_1+\beta^2N$ and $\sum ng=k_2-\beta k_1$ this
+gives $\frac12\ip{\xi_s}{\xi_s}\le q(t)$, where
+\[
+q(t)=t^2+k_2-2\beta k_1+\beta^2N+\beta\delta k_1-t\,(k_2-\beta k_1)
+=t^2-k_2t+k_2+\frac{(k_1+t)\bigl((k_1+1)t-(1-\delta)k_1\bigr)}N .
+\]
+Next,
+\[
+\sum_{y\in X}\ip{\xi_s}{\alpha_y}=\sum_{y\in X}\Bigl(2g(y)-\sum_{y'\ne y}g(y')\,w(y-y')-t\,n(y)\Bigr)
+=-(k_1+2)\,t-\sum_Xn\,d+\beta D ,
+\]
+because $\sum_Xg=-t$ and $\sum_Xg\,d=\sum_Xn\,d-\beta D$. As $0\le\sum_Xn\,d\le\delta k_1$ and
+$0\le\beta D\le\beta\delta N=\delta(k_1+t)$, this number lies between $-(k_1+2)t-\delta k_1$ and
+$-(k_1+2)t+\delta(k_1+t)$; since $\delta\le2(k_1+2)$ and $t\ge0$, its absolute value is at most
+$(k_1+2)t+\delta k_1$. By Lemma~\ref{lem:L},
+\[
+2q(t)\ \ge\ \ip{\xi_s}{\xi_s}\ \ge\ -\frac{\bigl((k_1+2)t+\delta k_1\bigr)^2}{N(N-2)} ,
+\]
+that is, $2N(N-2)\,q(t)+\bigl((k_1+2)t+\delta k_1\bigr)^2\ge0$, and the left-hand side is $A_2t^2-A_1t+A_0$. If
+$A_1>0$, take $t=A_1/(2A_2)$.
+\end{proof}
+
+We shall use the lemma for $\delta=0$ and $\delta=2$. For $\delta=0$ one has $A_1=A_0=2(N-2)(Nk_2-k_1^2)$ and
+\begin{equation}\label{eq:delta0}
+A_1^2-4A_2A_0=4N(N-2)\,(Nk_2-k_1^2)\,\bigl[(N-2)(k_2-4)-(k_1+2)^2\bigr] ;
+\end{equation}
+so the lemma says: if $Nk_2>k_1^2$, then $(N-2)(k_2-4)\le(k_1+2)^2$. For $\delta=2$, with
+$I=(N-2)k_2-k_1(k_1+2)$ and $J=(N-2)k_2+k_1^2$, one has $A_1=2N\,I$, $A_0=2N\,J$ and
+\begin{equation}\label{eq:delta2}
+A_1^2-4A_2A_0=4N\,\bigl(N\,I^2-2A_2\,J\bigr) .
+\end{equation}
+
+\subsection*{Sliding windows}
+Let $N\ge3$ and $X=\{0,1,\dots,N-1\}$. For $x\ge N$ the numbers $w(x-y)$, $y\in X$, are the values of $w$ on
+the \emph{window} $[x-N+1,\,x]$; let $(k_1(x),k_2(x))$ be their first and second moments. As in
+\cite{SalemUnsigned} we call \emph{escape state for $K$} a pair $(s_1+m,\;s_2+m^2)$ where $(s_1,s_2)$ are the
+two moments of a finite family of positive integers, $s_2\le K$, $m\ge1$ is an integer and $s_2+m^2>K$.
+
+\begin{lemma}\label{lem:windows}
+Let $\delta\in\{0,2\}$ be as in Lemma~\ref{lem:local} for $X=\{0,\dots,N-1\}$, and let $K$ be such that
+$A_1>0$ and $A_1^2>4A_2A_0$ at every escape state for $K$. If $k_2(N)\le K$, then $k_2(x)\le K$ for all
+$x\ge N$; in particular $w(n)^2\le K$ for all $n\ge1$.
+\end{lemma}
+\begin{proof}
+Induction on $x$. If $k_2(x)\le K$, the values which remain in the window when $x$ is replaced by $x+1$ have
+moments $(s_1,s_2)$ with $s_2\le K$, and $(k_1(x+1),k_2(x+1))=(s_1+m,s_2+m^2)$ with $m=w(x+1)$. If $m\ge1$ and
+$s_2+m^2>K$ this is an escape state, which contradicts Lemma~\ref{lem:local} for the point $x+1$. Every
+$n\ge1$ lies in the window of $x=\max(n,N)$.
+\end{proof}
+
+\begin{lemma}\label{lem:constants}
+At every escape state one has $A_1>0$ and $A_1^2>4A_2A_0$, in the following two cases:
+\emph{(a)} $N=35$, $\delta=0$, $K=5$;\quad \emph{(b)} $N=60$, $\delta=2$, $K=7$.
+\end{lemma}
+\begin{proof}
+(a) By \eqref{eq:delta0} we have to show $Nk_2>k_1^2$ and $33(k_2-4)>(k_1+2)^2$. An escape state for $K=5$
+consists of at most six positive integers, so $k_1^2\le6k_2$. If $m\ge3$, then $k_2\ge m^2$ and
+$k_1\le m+5$, and $33(m^2-4)-(m+7)^2=65+178(m-3)+32(m-3)^2>0$. If $m\le2$ the escape states are
+$(k_1,k_2)=(6,6)$, $(4,6)$, $(5,7)$, $(6,8)$, $(7,9)$, $(4,8)$, $(5,9)$, for which $33(k_2-4)-(k_1+2)^2$ is
+equal to $2$, $30$, $50$, $68$, $84$, $96$, $116$.
+
+(b) We use \eqref{eq:delta2} with $N=60$. Let $m\ge5$ and $u=m-5\ge0$. Then $m\le k_1\le m+7$ and
+$m^2\le k_2\le m^2+7$, so
+\[
+I\ \ge\ I_0:=58m^2-(m+7)(m+9)=1282+554u+57u^2>0,
+\]
+$J\le58(m^2+7)+(m+7)^2$ and $A_2\le6960+116(m+8)+(m+9)^2$. Hence $A_1>0$ and
+\begin{multline*}
+60\,I^2-2A_2J\ \ge\ 60\,I_0^2-2\bigl(58(m^2+7)+(m+7)^2\bigr)\bigl(6960+116(m+8)+(m+9)^2\bigr)\\
+=63955440+74185248\,u+25983536\,u^2+3771160\,u^3+194822\,u^4>0 .
+\end{multline*}
+For $m\le4$ there are $33$ escape states. A direct evaluation gives $A_1>0$ for all of them, and the smallest
+values of $A_1^2-4A_2A_0$ for $m=1,2,3,4$ are $69488640$ at $(k_1,k_2)=(8,8)$, $611366400$ at $(6,8)$,
+$1802904480$ at $(3,9)$ and $8335073280$ at $(4,16)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{thm:C}]
+Let $\tau_0=203/200$ and suppose that $\tau_2\le\tau_0$. By \eqref{eq:budget},
+$\sum_{n\ge1}w(n)\tau_0^{-n}\le1$. By \eqref{eq:unbounded} the support of $w$ is infinite; let $a_1$ be the
+smallest $n\ge1$ with $w(n)>0$.
+
+If $a_1>35$, take $N=35$. The function $w$ vanishes on $[1,35]$; so $\delta=0$ is allowed for
+$X=\{0,\dots,34\}$, and $k_2(35)=0$. By Lemmas \ref{lem:windows} and \ref{lem:constants}(a), $w(n)^2\le5$ for
+all $n\ge1$, which contradicts \eqref{eq:unbounded}.
+
+If $a_1\le35$, then $w(a_1)\le\tau_0^{a_1}\le\tau_0^{35}=1.6838\ldots$, so $w(a_1)=1$. Let $a_2$ be the next
+element of the support. Then $\tau_0^{-a_2}\le1-\tau_0^{-a_1}\le1-\tau_0^{-35}$, and
+$\tau_0^{60}(1-\tau_0^{-35})=0.9922\ldots<1$; so $a_2\ge61$. Take $N=60$. The only differences of two elements
+of $X=\{0,\dots,59\}$ which lie in the support of $w$ are $\pm a_1$, and $w(a_1)=1$; so $\delta=2$ is allowed.
+The first window $[1,60]$ contains only $a_1$, so $k_2(60)=1$. By Lemmas \ref{lem:windows} and
+\ref{lem:constants}(b), $w(n)^2\le7$ for all $n\ge1$, which contradicts \eqref{eq:unbounded}.
+
+So $\tau_2>203/200$. Now a pair $(P,2)$ produces no Salem number in the interval $[203/200,\lam)$, by
+\cite[Theorem~2]{SalemExp3}, and a reciprocal quadratic unit larger than $1$ is at least $(3+\sqrt5)/2$.
+Hence $\tau_2\ge\lam$.
+\end{proof}
+
+\begin{remark}\label{rem:sharp}
+For pairwise orthogonal roots the local lemma has an exact form, valid for every mass and all signs. Let
+$(P,2)$ produce $\tau_2$, with mass $c$; let $X$ be a set of $N$ integers with $\psi(y-y')=0$ for all distinct
+$y,y'\in X$, let $x\notin X$, $k_1=-\sum_{y\in X}\psi(x-y)$ and $k_2=\sum_{y\in X}\psi(x-y)^2$, and suppose
+$k_2>4$. The Gram matrix of the $N+1$ vectors $\alpha_y$ $(y\in X)$,
+$\alpha_x$ has determinant $2^{N-1}(4-k_2)<0$; so they span a space $E$ of signature $(N,1)$, and the
+orthogonal of $E$ is positive definite. The vector $h\in E$ with $\ip h{\alpha_u}=1$ for all these vectors has
+norm $\frac N2-\frac{(k_1+2)^2}{2(k_2-4)}$, and $f+h$ is orthogonal to $E$; so $\ip ff\ge\ip hh$, that is
+\[
+\bigl(N-2(1-2c)\bigr)\,(k_2-4)\ \le\ (k_1+2)^2 ,
+\]
+with equality if and only if $f\in E$. For $c=\frac12$ this is \cite[Lemma~7]{SalemUnsigned} with $\delta=0$,
+whose polynomial is $\Phi_{N,0}=(Nk_2-k_1^2)\,(N(k_2-4)-(k_1+2)^2)$; for $c<\frac12$ it is slightly better than
+Lemma~\ref{lem:local}, which has $N-2$ in the place of $N-2(1-2c)$. Equality occurs
+(Section~\ref{sec:verification}).
+\end{remark}
+
+\begin{remark}
+The escape states for $K=5$ and $\delta=0$ are all excluded by Lemma~\ref{lem:local} exactly when $N\ge35$,
+and those for $K=7$ and $\delta=2$ exactly when $N\ge58$ (checked for $10\le N\le120$ and the escape states with $m\le200$). With a first window of length
+$35$ the second one has length at most $60$. So the argument has little room at $\tau_0=203/200$; I did not
+try to reach a larger $\tau_0$, the interval $[203/200,\lam)$ being covered by \cite{SalemExp3}.
+\end{remark}
+
+\begin{proof}[Proof of Theorem \ref{thm:red}]
+By Corollary~\ref{cor:C}(b), $\psi(n)\le1$ for all $n\ge1$; and
+$\psi(1)=1+f_1(P,1)=1-|P(0)|\le0$ by Proposition~\ref{prop:id}(a). If no $\psi(n)$ is positive,
+Theorem~\ref{thm:C} gives (a). Otherwise $\psi(n)=1$ for some $n\ge2$; then $f_n(P,1)=0$ by
+Proposition~\ref{prop:id}(a), and Theorem~\ref{thm:lower} gives (b).
+\end{proof}
+
+\begin{proof}[Proof of Corollary \ref{cor:equiv}]
+Clearly (i) implies (ii). Assume (ii), and let $(P,m)$, $m\ge2$, produce a Salem number $\tau<\lam$. By
+\cite{SalemExp3}, $m=2$ and $\tau<203/200$. By (ii) the mass of $(P,2)$ is less than $\frac12$. Case (a) of
+Theorem~\ref{thm:red} is excluded because $\tau<203/200$. So case (b) holds: the number $\tau_1<\tau$ is
+produced by a pair $(P',m')$ with $m'\ge2$ and mass at least $\frac12$. A reciprocal quadratic unit larger
+than $1$ is at least $(3+\sqrt5)/2$; so $\tau_1$ is a Salem number smaller than $\lam$, and $m'=2$ by
+\cite{SalemExp3}. This contradicts (ii).
+
+Suppose now that $\SW_1$ contains a number $\tau'<\lam$. By \cite[Theorem~3]{SalemLevel} there is $c_0>0$ with
+$\SW_1\subset(1+c_0,\infty)$, and $\SW_1\cap[1+c_0,\tau']$ is finite, since there is no Pisot number below
+$1.32$. So $\SW_1$ has a smallest element $\tau^*$; by \cite{SalemExp3}, $\tau^*<203/200$ and the pairs of
+level $1$ which produce it have the exponent $2$. If one of them had mass less than $\frac12$, the argument
+above would give a Salem number $\tau_1<\tau^*$ in $\SW_1$.
+\end{proof}
+
+\section{Examples and data}\label{sec:data}
 
 \begin{example}\label{ex:deg2}
 Let $P=z^2-5z+3$, with roots $(5\pm\sqrt{13})/2$; $\eps=+1$ and $c=0$. Then
@@ -228,7 +575,8 @@ quadratic units). From \eqref{eq:HK}, by partial fractions,
 \psi(n)=1+\tfrac95(-1)^n-\tfrac25\bigl(\tau_1^n+\tau_1^{-n}\bigr):\qquad
 \psi=-2,\ 0,\ -8,\ -16,\ -50,\ -126,\ \dots
 \]
-As $\tau_1^n+\tau_1^{-n}\ge7$ for $n\ge2$, all the $\psi(n)$, $n\ge1$, are $\le0$.
+As $\tau_1^n+\tau_1^{-n}\ge7$ for $n\ge2$, all the $\psi(n)$, $n\ge1$, are $\le0$: this pair has no positive
+coefficient. The identity \eqref{eq:budget} reads $2\tau_2^{-1}+8\tau_2^{-3}+16\tau_2^{-4}+\dots=1$.
 \end{example}
 
 \subsection*{A family of Pisot polynomials} We took all the monic integer polynomials of degree $k$ whose
@@ -269,12 +617,36 @@ $P=z^8-z^7-z^6-2z^5-z^4+z^2+z+1$, with $\tau_1=1.36000$ and $\psi=0,0,0,0,0,0,-2
 $4936$ cases $\log\tau_2\ge0.92\,(\log\tau_1)^{2/3}$. The identities of Proposition~\ref{prop:id} were checked
 again on the $7050$ pairs which are not flat.
 
+\subsection*{Level lowering in this family}
+In the $555$ cases of the column ``some $\psi(n)>0$'' the first positive coefficient is $\psi(n)=1$ with $n=2$
+($525$ pairs), $n=3$ ($26$) or $n=4$ ($4$). For each of them the pair $(P',m')$ of Theorem~\ref{thm:lower} was
+computed exactly from the function $G$ of the proof: $m'=2$ for $542$ pairs, $m'=3$ for one and $m'=4$ for
+$12$; the equality \eqref{eq:Sprime} and the value \eqref{eq:cprime} of the mass hold in all cases. The mass
+$c'$ is equal to $\frac12$, the smallest value allowed by \eqref{eq:cprime}, for $321$ of these pairs.
+
 \subsection*{The known pairs} Among the $576$ pairs with $203/200\le\tau_2\le13/10$, $440$ have $c>\frac12$,
 $126$ have $c=\frac12$ and $10$ have $c<\frac12$; $|P(0)|=1$ for $538$ of them and $|P(0)|=2$ for $38$. The ten
-pairs with $c<\frac12$ have $|P(0)|=1$, and $\tau_1$ is Lehmer's number for six of them. Each has a coefficient
-$\psi(n)=1$, the first one at $n=2$ (seven pairs), $n=3$ (two) or $n=4$ (one); for instance $\psi(2)=1$ with
-$\tau_1=\lam$ shows again that $\lam^2=1.38363\ldots$ belongs to $\SW_1$. So none of the $576$ pairs has mass
-less than $\frac12$ and no positive coefficient.
+pairs with $c<\frac12$ have $|P(0)|=1$. Each has a coefficient $\psi(n)=1$, so none of the $576$ pairs has mass
+less than $\frac12$ and no positive coefficient. Here are, for these ten pairs, the first $n$ with $\psi(n)=1$
+and the pair $(P',m')$ given by Theorem~\ref{thm:lower}:
+\begin{center}
+\begin{tabular}{c|c|c|c|c|c|c}
+$\tau_2$ & $c$ & $n$ & $\tau_1$ & $m'$ & $\deg P'$ & $c'$\\\hline
+$1.293486$ & $1/10$ & $4$ & $1.176281$ & $2$ & $9$ & $13/2$\\
+$1.293486$ & $1/8$ & $3$ & $1.176281$ & $2$ & $17$ & $7/2$\\
+$1.280638$ & $1/8$ & $3$ & $1.176281$ & $2$ & $9$ & $7/2$\\
+$1.280638$ & $0$ & $2$ & $1.176281$ & $2$ & $15$ & $1/2$\\
+$1.286396$ & $0$ & $2$ & $1.202617$ & $2$ & $17$ & $1/2$\\
+$1.261231$ & $1/6$ & $2$ & $1.176281$ & $2$ & $9$ & $3/2$\\
+$1.293486$ & $0$ & $2$ & $1.240726$ & $2$ & $11$ & $1/2$\\
+$1.267296$ & $0$ & $2$ & $1.216392$ & $2$ & $13$ & $1/2$\\
+$1.280638$ & $0$ & $2$ & $1.230391$ & $2$ & $9$ & $1/2$\\
+$1.280638$ & $1/4$ & $2$ & $1.176281$ & $4$ & $7$ & $5/2$
+\end{tabular}
+\end{center}
+\noindent For six of them $\tau_1$ is Lehmer's number. The nine pairs $(P',2)$ of this table belong to the list
+of the $576$ pairs, which was obtained in \cite{SalemExp3} by an independent enumeration; the last line gives
+$P'=z^7-z^5-z^4-z^3-z^2-z-1$ with the exponent $4$.
 
 \section{Four remarks on the core of a pair}\label{sec:core}
 
@@ -360,19 +732,54 @@ here, since $\Gamma'$ is finite and $\sigma^{d'}$ is the identity on $E'$.
 
 \section{Verification}\label{sec:verification}
 
-The program \texttt{two\_exponents.py} of the repository named below checks, with exact integer arithmetic,
-the identities of Proposition~\ref{prop:id} on the $576$ pairs of \cite{SalemExp3} for $1\le n\le80$, together
-with the definition of $\varphi$ by second differences \cite{SalemLattices} and the inequality $\psi(n)\le1$
-for the ten pairs of mass less than $\frac12$; the classification by the mass, computed from $m_c$, agrees with
-the one obtained from the lattices in \cite{SalemTwist}. It then produces the table of
-Section~\ref{sec:data} and checks the identities again for $1\le n\le30$. The formula of
-Example~\ref{ex:deg2} is compared with the coefficients. The identity $S_{m+1}=xS_m+\eps P^*(1-x)$ and the
-inequality used for Corollary~\ref{cor:C}(c) are checked in Lean~4 with Mathlib, file
-\texttt{SalemLean/TwoExponents.lean} of \url{https://github.com/elezior/salem-lean}; the statements of this
-note are not formalised. Searches on arXiv, Zenodo and GitHub (18 December 2026) found no statement of
-Proposition~\ref{prop:id} or of Theorem~\ref{thm:raise}. I could not consult the papers of Boyd
-\cite{BoydDuke} and of Bertin and Boyd \cite{BertinBoyd} on the Salem numbers produced with the exponent $1$;
-related facts may be there.
+The programs are in the repository named below; they use exact integer or rational arithmetic, except where
+floating point is mentioned.
+
+\emph{Version 1.} The program \texttt{two\_exponents.py} checks the identities of Proposition~\ref{prop:id} on
+the $576$ pairs of \cite{SalemExp3} for $1\le n\le80$, together with the definition of $\varphi$ by second
+differences \cite{SalemLattices} and the inequality $\psi(n)\le1$ for the ten pairs of mass less than
+$\frac12$; the classification by the mass, computed from $m_c$, agrees with the one obtained from the lattices
+in \cite{SalemTwist}. It then produces the first table of Section~\ref{sec:data} and checks the identities
+again for $1\le n\le30$. The formula of Example~\ref{ex:deg2} is compared with the coefficients.
+
+\emph{Version 2.} The program \texttt{reduction.py} has three parts.
+\begin{itemize}
+\item \emph{Constants.} Lemma~\ref{lem:constants}: all the escape states with $m\le200$ are evaluated ($1591$
+in case (a), $2385$ in case (b)), the two polynomial identities in $u$ are recomputed, and the numbers
+$\tau_0^{35}$ and $\tau_0^{60}(1-\tau_0^{-35})$ are compared with $2$ and $1$ as rational numbers.
+\item \emph{Theorem~\ref{thm:lower}.} For the ten pairs of the second table and the $555$ pairs of the family
+with a positive coefficient, the integers $s'_j+1-s'_0$ are computed, the polynomial
+$S'=(z-1)S_1/\gcd(S_1,z^n-1)$ is formed, and $z^{m'}P'$ is obtained as $-S'\cdot(G-\frac12)$, which must be a
+polynomial of the degree of $S'$. The program checks that it is one, that $m'\ge2$, that
+$z^{m'}P'-P'^*=S'$, that the mass computed from $m_c(P')$ is the number \eqref{eq:cprime} and is at least
+$(n-1)/2$; and, in floating point, that $P'$ is a Pisot polynomial and that $S'$ and $S_1$ have the same root
+larger than $1$. All tests pass for the $565$ pairs.
+\item \emph{Theorem~\ref{thm:C}.} For the $4936$ pairs without positive coefficient: the identity
+\eqref{eq:budget} (floating point, $70$ terms, for the $1978$ pairs with $\tau_2>1.5\,\tau_1$; largest error
+$1.5\cdot10^{-12}$); the inequality $\ip{\xi}{\xi}\ip bb\le\ip\xi b^2$ of the proof of Lemma~\ref{lem:L} with
+the exact value of $\kappa$, for random sets $X$ and random integer vectors ($118\,464$ instances);
+Lemma~\ref{lem:local} for the intervals $X$ of length $3$ to $12$ and the $30$ points which follow them
+($1\,480\,660$ instances with $k_1\ge1$ and $\delta\le2(k_1+2)$, of which $31\,517$ have $A_1>0$); every step of its proof for one rational $t$
+($212\,236$ instances); and the inequality of Remark~\ref{rem:sharp} for a set of pairwise orthogonal roots
+chosen greedily ($204\,832$ instances, with equality in $3955$ of them). No failure.
+\end{itemize}
+
+\begin{sloppypar}
+\emph{Lean.} In \url{https://github.com/elezior/salem-lean} the file \texttt{SalemLean/TwoExponents.lean}
+is checked with Lean~4 and Mathlib. It contains the identity $S_{m+1}=xS_m+\eps P^*(1-x)$ and the inequality
+used for Corollary~\ref{cor:C}(c). For version~2 it contains
+the arithmetic of Section~\ref{sec:C}: the two expressions of $q(t)$; the expansion of
+$2N(N-2)q(t)+((k_1+2)t+\delta k_1)^2$ as $A_2t^2-A_1t+A_0$; the passage from Lemma~\ref{lem:L} to this
+inequality and to $A_1^2\le4A_2A_0$; formulas \eqref{eq:delta0} and \eqref{eq:delta2};
+Lemma~\ref{lem:constants}, for $m\le4$ by evaluation on a box which contains the escape states and for
+$m\ge5$ by the inequalities of the proof; and the two numerical constants of the proof of
+Theorem~\ref{thm:C}. The statements of this note themselves are not formalised.
+\end{sloppypar}
+
+\emph{Earlier work.} Searches on arXiv, Zenodo and GitHub (18 December 2026) found no statement of
+Proposition~\ref{prop:id} or of Theorems \ref{thm:lower}, \ref{thm:C}, \ref{thm:red}. I could not consult the
+papers of Boyd \cite{BoydDuke} and of Bertin and Boyd \cite{BertinBoyd} on the Salem numbers produced with the
+exponent $1$; related facts may be there.
 
 \subsection*{Acknowledgements} The computations and the writing were carried out with the assistance of an AI
 system (Claude, Anthropic), under my direction; I take responsibility for the content. The work has not been

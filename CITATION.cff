@@ -9,7 +9,7 @@ doi: 10.5281/zenodo.25382987
 url: "https://doi.org/10.5281/zenodo.25382987"
 repository-code: "https://github.com/elezior/salem-two-exponents"
 license: Apache-2.0
-version: "1"
+version: "2"
 date-released: 2026-12-18
 keywords:
   - Salem numbers

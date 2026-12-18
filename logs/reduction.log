@@ -1,0 +1,42 @@
+﻿=== Part 1: constants of the proof of Theorem 4 (exact)
+(N, delta, K) = (35, 0, 5): 8 families with s2 <= K: [(0, 0), (1, 1), (2, 2), (2, 4), (3, 3), (3, 5), (4, 4), (5, 5)]
+   escape states with m <= 2: 7: [(4, 6), (4, 8), (5, 7), (5, 9), (6, 6), (6, 8), (7, 9)]
+   escape states with m <= 200: 1591 ; not excluded: 0
+   smallest A1^2 - 4 A2 A0 for m = 1, 2, 3, 4: [(1607760, 6, 6), (26888400, 4, 6), (197920800, 3, 9), (904780800, 4, 16)]
+   delta = 0: N k2 > k1^2 and (N-2)(k2-4) > (k1+2)^2 at all of them: True ; factorisation of the discriminant: True
+(N, delta, K) = (60, 2, 7): 12 families with s2 <= K: [(0, 0), (1, 1), (2, 2), (2, 4), (3, 3), (3, 5), (4, 4), (4, 6), (5, 5), (5, 7), (6, 6), (7, 7)]
+   escape states with m <= 4: 33: [(3, 9), (4, 8), (4, 10), (4, 16), (5, 9), (5, 11), (5, 13), (5, 17), (6, 8), (6, 10), (6, 12), (6, 14), (6, 18), (6, 20), (7, 9), (7, 11), (7, 13), (7, 15), (7, 19), (7, 21), (8, 8), (8, 10), (8, 14), (8, 16), (8, 20), (8, 22), (9, 11), (9, 15), (9, 21), (9, 23), (10, 16), (10, 22), (11, 23)]
+   escape states with m <= 200: 2385 ; not excluded: 0
+   smallest A1^2 - 4 A2 A0 for m = 1, 2, 3, 4: [(69488640, 8, 8), (611366400, 6, 8), (1802904480, 3, 9), (8335073280, 4, 16)]
+delta = 0, K = 5: all escape states with m <= 200 are excluded exactly for 35 <= N <= 120 (tested 10..120): True
+delta = 2, K = 7: all escape states with m <= 200 are excluded exactly for 58 <= N <= 120 (tested 10..120): True
+delta = 0, N = 35, K = 5, m >= 3:  33(m^2-4) - (m+7)^2 at m = 3 + s: [65, 178, 32, 0]
+delta = 2, N = 60, K = 7, m >= 5:  I(m) = 58 m^2 - (m+7)(m+9) at m = 5 + s: [1282, 554, 57, 0]
+   D(m) = 60 I(m)^2 - 2 [58 (m^2+7) + (m+7)^2] [6960 + 116 (m+8) + (m+9)^2] at m = 5 + s: [63955440, 74185248, 25983536, 3771160, 194822]
+(203/200)^35 = 1.683881 < 2: True ;  (203/200)^60 (1 - (200/203)^35) = 0.992274 < 1: True ;  with 61: 1.007159 >= 1: True
+family: 7245 Pisot polynomials (5 s)
+=== Part 2: level lowering (Theorem 3)
+   pair 484  c = 1/10  n = 4  m' = 2  mass of (P',m') = 13/2   tau_1 = 1.176281  all tests: True  P' = [-1, -2, -2, -1, -1, -2, -3, -2, 0, 1]
+   pair 501  c = 1/8   n = 3  m' = 2  mass of (P',m') = 7/2    tau_1 = 1.176281  all tests: True  P' = [-1, -1, 0, 0, 0, 0, -1, -1, 0, 0, -1, 0, 0, 0, 0, -2, -1, 1]
+   pair 508  c = 1/8   n = 3  m' = 2  mass of (P',m') = 7/2    tau_1 = 1.176281  all tests: True  P' = [-1, -2, -1, 1, 1, -1, -3, -2, 0, 1]
+   pair 523  c = 0     n = 2  m' = 2  mass of (P',m') = 1/2    tau_1 = 1.176281  all tests: True  P' = [-1, -2, -2, -1, 0, 2, 3, 3, 2, 1, -1, -2, -3, -2, 0, 1]
+   pair 526  c = 0     n = 2  m' = 2  mass of (P',m') = 1/2    tau_1 = 1.202617  all tests: True  P' = [-1, -1, 0, 1, 0, -1, 0, 1, 1, 1, -1, -1, 0, 1, 0, -2, -1, 1]
+   pair 534  c = 1/6   n = 2  m' = 2  mass of (P',m') = 3/2    tau_1 = 1.176281  all tests: True  P' = [-1, -1, 0, 1, 1, 0, -2, -2, 0, 1]
+   pair 535  c = 0     n = 2  m' = 2  mass of (P',m') = 1/2    tau_1 = 1.240726  all tests: True  P' = [-1, 1, -1, 1, 0, -1, 1, 0, -1, 1, -2, 1]
+   pair 536  c = 0     n = 2  m' = 2  mass of (P',m') = 1/2    tau_1 = 1.216392  all tests: True  P' = [-1, 1, -1, 1, 0, -1, 1, -1, 1, 0, -1, 1, -2, 1]
+   pair 537  c = 0     n = 2  m' = 2  mass of (P',m') = 1/2    tau_1 = 1.230391  all tests: True  P' = [-1, 0, 0, 1, 0, 1, -1, -1, -1, 1]
+   pair 539  c = 1/4   n = 2  m' = 4  mass of (P',m') = 5/2    tau_1 = 1.176281  all tests: True  P' = [-1, -1, -1, -1, -1, -1, 0, 1]
+the ten pairs of mass < 1/2 of the list: all tests passed for 10 of 10
+   the pairs (P',2) found: position in the list of 576 pairs: [(484, 8), (501, 17), (508, 26), (523, 25), (526, 489), (534, 28), (535, 530), (536, 531), (537, 533)]
+family: pairs (P,2) of mass < 1/2 with some psi(n) = 1 (n <= 60): 555 ; all tests passed: 555
+   first n with f_n(P,1) = 0: {2: 525, 3: 26, 4: 4}   exponent m': {2: 542, 3: 1, 4: 12}
+   smallest mass of (P',m'): 1/2 for P = [1, -8, -9, 1], n = 2 ; pairs with mass exactly 1/2: 321
+=== Part 3: pairs of mass < 1/2 without positive coefficient (lemmas of the proof of Theorem 4)
+pairs without positive coefficient: 4936
+budget identity sum w(n) tau_2^-n = 1 (70 terms, pairs with tau_2 > 1.5 tau_1: 1978): largest error 1.45e-12
+inequality of Lemma 9 (reverse Cauchy-Schwarz with the exact kappa): 118464 instances, failures 0
+sharp form for orthogonal roots (Remark 13): 204832 instances with k2 > 4, failures 0, equalities 3955
+local lemma (Lemma 10) for intervals: 1480660 instances, 31517 with A1 > 0, failures 0
+steps of the proof of the local lemma (exact, one random t >= 0 per instance): 212236 instances, failures 0
+smallest tau_2: 1.52306 (tau_1 = 1.36000, P = [1, 1, 1, 0, -1, -2, -1, -1, 1])
+seconds: 109
